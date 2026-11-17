@@ -1,6 +1,6 @@
 # Docker test environments
 
-The default test stack has Free, MariaDB, and a directory server. The paid command adds separate Pro and Enterprise sites and requires the paid repo at `pro/`. It installs the release ZIPs. It does not mount the plugin source into WordPress. Use Docker Desktop or Docker Engine with Compose v2, Node 24, and Composer. Run `npm ci` once before the first run.
+The default test stack has Free, MariaDB, and a directory server. The paid command adds separate Pro and Enterprise sites and requires the paid repo at `pro/`. It installs the Free ZIP and the same Pro ZIP for both paid plans. It does not mount the plugin source into WordPress. Use Docker Desktop or Docker Engine with Compose v2, Node 24, and Composer. Run `npm ci` once before the first run.
 
 ## Run the tests
 
@@ -11,10 +11,10 @@ npm run test:release
 # Free with OpenLDAP.
 npm run test:docker
 
-# All editions with OpenLDAP. Requires the paid checkout.
+# Free and both paid plans with OpenLDAP. Requires the paid checkout.
 npm run test:docker:paid
 
-# All-edition release matrix.
+# Release matrix for Free and both paid plans.
 npm run test:release:paid
 
 # Free with a Samba AD domain.
@@ -27,9 +27,9 @@ SLL_PHP_VERSION=8.1 SLL_WP_VERSION=6.5 SLL_DIRECTORY=ad npm run test:docker
 SLL_MULTISITE=1 SLL_DIRECTORY=ad npm run test:docker
 ```
 
-The default Docker command builds the Free ZIP. The `:paid` command builds all three ZIPs. Each command starts a separate test project, waits for healthy services, and runs the checks. A failed check returns a nonzero exit code and prints service logs. The command removes its test containers and volumes when it ends. It uses random ports bound to localhost. Images stay cached for later runs.
+The default Docker command builds the Free ZIP. The `:paid` command builds the Free and Pro ZIPs. Each command starts a separate test project, waits for healthy services, and runs the checks. A failed check returns a nonzero exit code and prints service logs. The command removes its test containers and volumes when it ends. It uses random ports bound to localhost. Images stay cached for later runs.
 
-Both release matrices and their GitHub Actions workflows use PHP 8.1 with WordPress 6.5, and PHP 8.5 with the current WordPress image. The public matrix tests Free. The paid matrix tests all three editions. Both use both directory servers and run in single-site, network, and site-only multisite configurations. The default individual environment uses PHP 8.4. See the [coverage map](test-coverage.md) for the selected settings and limits.
+Both release matrices and their GitHub Actions workflows use PHP 8.1 with WordPress 6.5, and PHP 8.5 with the current WordPress image. The public matrix tests Free. The paid matrix tests Free and both paid plans. Both use both directory servers and run in single-site, network, and site-only multisite configurations. The default individual environment uses PHP 8.4. See the [coverage map](test-coverage.md) for the selected settings and limits.
 
 ## Keep the sites open
 
@@ -82,7 +82,8 @@ Test runs reset the fixture WordPress users and plugin settings. Do not put usef
 
 ## What the tests cover
 
-- The expected Free, Pro, or Enterprise package loads in real WordPress and MariaDB.
+- The Free or paid package loads in real WordPress and MariaDB. Both paid plans use the same ZIP.
+- All 24 translation catalogs load through WordPress in PHP and MO formats.
 - Valid LDAP login, wrong passwords, group denial, account creation, profile values, and the configured WordPress role.
 - LDAP filter and DN injection attempts, local password fallback denial, and WordPress user checks.
 - StartTLS and LDAPS with a trusted CA; rejection with an untrusted CA.

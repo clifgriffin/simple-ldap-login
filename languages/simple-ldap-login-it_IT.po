@@ -1367,26 +1367,6 @@ msgstr ""
 "o un’attività di sistema. L’accesso unico richiede l’autenticazione del "
 "server web. Le regole multisito richiedono l’attivazione di rete."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"La licenza salvata richiede un controllo del piano. Installa "
-"Pro/Enterprise, poi seleziona Controlla licenza nella scheda Licenza. Usa "
-"il file ZIP del tuo piano."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Dopo l’acquisto, sostituisci Free con il file ZIP di Pro/Enterprise "
-"indicato sulla ricevuta. Poi attiva la licenza nella scheda Licenza di "
-"Pro/Enterprise. Le impostazioni LDAP restano invariate. Usa il file ZIP del "
-"tuo piano."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1459,18 +1439,6 @@ msgstr ""
 "Enterprise aggiunge l’importazione pianificata degli account e la rimozione "
 "degli accessi, le regole di appartenenza multisito e la cronologia di audit "
 "con esportazione CSV."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Ottieni Enterprise apre il pagamento di una nuova licenza. Non modifica né "
-"annulla l’abbonamento Pro. Gestisci tale abbonamento separatamente tramite "
-"PaidCommunities. Dopo l’acquisto, disattiva questa chiave, installa il file "
-"ZIP di Enterprise e attiva la nuova chiave."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1597,3 +1565,24 @@ msgstr "Controlla le impostazioni inviate. Nessuna modifica è stata salvata."
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Controlla %s. Nessuna modifica è stata salvata."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Installa il file ZIP della versione a pagamento dalla ricevuta. Nella "
+"scheda Licenza, attiva la chiave o seleziona Verifica licenza. Le "
+"impostazioni LDAP vengono mantenute."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Ottieni Enterprise apre il pagamento di una nuova licenza. Non modifica né "
+"annulla l’abbonamento Pro. Gestisci tale abbonamento separatamente tramite "
+"PaidCommunities. Dopo l’acquisto, disattiva questa chiave e attiva la nuova "
+"chiave."

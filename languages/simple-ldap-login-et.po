@@ -1351,25 +1351,6 @@ msgstr ""
 "süsteemiülesannet. Ühekordne sisselogimine vajab veebiserveri autentimist. "
 "Mitmiksaidi reeglid vajavad võrguülest aktiveerimist."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"Sinu salvestatud litsents vajab paketi kontrolli. Paigalda Pro/Enterprise "
-"ja vali seejärel vahekaardil Litsents käsk Kontrolli litsentsi. Kasuta oma "
-"paketi ZIP-faili."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Pärast ostu asenda Free oma ostukviitungil oleva Pro/Enterprise "
-"ZIP-failiga. Seejärel aktiveeri litsents Pro/Enterprise vahekaardil "
-"Litsents. Sinu LDAP-seaded säilivad. Kasuta oma paketi ZIP-faili."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1441,18 +1422,6 @@ msgid ""
 msgstr ""
 "Enterprise lisab kontode ajastatud impordi ja juurdepääsu eemaldamise, "
 "mitmiksaidi liikmesuse reeglid ning auditiajaloo koos CSV-ekspordiga."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Hangi Enterprise avab uue litsentsi ostu vormistamise. See ei muuda ega "
-"tühista sinu Pro tellimust. Halda seda tellimust eraldi PaidCommunities "
-"kaudu. Pärast ostu deaktiveeri see võti, paigalda Enterprise ZIP-fail ja "
-"aktiveeri uus võti."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1581,3 +1550,22 @@ msgstr "Kontrollige esitatud seadeid. Muudatusi ei salvestatud."
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Kontrollige %s. Muudatusi ei salvestatud."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Paigalda ostukviitungilt tasulise versiooni ZIP-fail. Vahekaardil Litsents "
+"aktiveeri võti või vali Kontrolli litsentsi. Sinu LDAP-seaded jäävad alles."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Hangi Enterprise avab uue litsentsi ostu vormistamise. See ei muuda ega "
+"tühista sinu Pro tellimust. Halda seda tellimust eraldi PaidCommunities "
+"kaudu. Pärast ostu deaktiveeri see võti ja aktiveeri uus võti."

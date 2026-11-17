@@ -1342,25 +1342,6 @@ msgstr ""
 "systémovou úlohu. Jednotné přihlášení vyžaduje ověřování webovým serverem. "
 "Pravidla sítě webů vyžadují síťovou aktivaci."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"Vaše uložená licence vyžaduje kontrolu tarifu. Nainstalujte Pro/Enterprise "
-"a na kartě Licence vyberte Zkontrolovat licenci. Použijte ZIP pro svůj "
-"tarif."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Po nákupu nahraďte Free archivem Pro/Enterprise ZIP z dokladu o nákupu. "
-"Potom aktivujte licenci na kartě Licence v Pro/Enterprise. Vaše nastavení "
-"LDAP zůstanou zachována. Použijte ZIP pro svůj tarif."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1430,18 +1411,6 @@ msgid ""
 msgstr ""
 "Enterprise přidává plánovaný import účtů a odebrání přístupu, pravidla "
 "členství v síti webů a historii auditu s exportem CSV."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Získat Enterprise otevře pokladnu pro novou licenci. Nezmění ani nezruší "
-"vaše předplatné Pro. Toto předplatné spravujte samostatně prostřednictvím "
-"PaidCommunities. Po nákupu deaktivujte tento klíč, nainstalujte ZIP "
-"Enterprise a aktivujte nový klíč."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1567,3 +1536,22 @@ msgstr "Zkontrolujte odeslaná nastavení. Žádné změny nebyly uloženy."
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Zkontrolujte %s. Žádné změny nebyly uloženy."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Nainstalujte placený ZIP z dokladu o nákupu. Na kartě Licence aktivujte "
+"klíč nebo vyberte Zkontrolovat licenci. Nastavení LDAP zůstanou zachována."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Získat Enterprise otevře pokladnu pro novou licenci. Nezmění ani nezruší "
+"vaše předplatné Pro. Toto předplatné spravujte samostatně prostřednictvím "
+"PaidCommunities. Po nákupu deaktivujte tento klíč a aktivujte nový klíč."

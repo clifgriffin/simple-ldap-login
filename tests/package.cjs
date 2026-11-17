@@ -43,13 +43,13 @@ try {
 	}
 	assert.throws(
 		() => buildPackage( 'other', source ),
-		/Choose free, pro, or enterprise/
+		/Choose free or pro/
 	);
 	assert.throws( () => buildPackage( 'pro', source ), /source is missing/ );
-	for ( const removed of [ 'legacy', 'transition' ] ) {
+	for ( const removed of [ 'legacy', 'transition', 'enterprise' ] ) {
 		assert.throws(
 			() => buildPackage( removed, source ),
-			/Choose free, pro, or enterprise/
+			/Choose free or pro/
 		);
 	}
 	if ( paid ) {
@@ -91,9 +91,7 @@ try {
 		'PACKAGE_PRIVATE_MARKER'
 	);
 
-	for ( const edition of paid
-		? [ 'free', 'pro', 'enterprise' ]
-		: [ 'free' ] ) {
+	for ( const edition of paid ? [ 'free', 'pro' ] : [ 'free' ] ) {
 		const archive = buildPackage( edition, source );
 		const suffix = edition === 'free' ? '' : `-${ edition }`;
 		assert.equal(
@@ -150,7 +148,7 @@ try {
 		assert(
 			readme.startsWith(
 				edition !== 'free'
-					? `=== Simple LDAP Login ${ edition === 'enterprise' ? 'Enterprise' : 'Pro' } ===`
+					? '=== Simple LDAP Login Pro ==='
 					: '=== Simple LDAP Login ==='
 			),
 			'Each package includes its own readme.'
@@ -213,11 +211,7 @@ try {
 			assert(
 				main.includes( 'Update URI: https://paidcommunities.com' )
 			);
-			assert(
-				main.includes(
-					`Plugin Name: Simple LDAP Login ${ edition === 'enterprise' ? 'Enterprise' : 'Pro' }`
-				)
-			);
+			assert( main.includes( 'Plugin Name: Simple LDAP Login Pro' ) );
 		} else {
 			assert( ! main.includes( 'Update URI:' ) );
 		}
@@ -236,7 +230,7 @@ try {
 			'v1',
 			'v1-network',
 			...( edition !== 'free'
-				? [ 'unlicensed', 'expired', 'wrong-tier' ]
+				? [ 'unlicensed', 'expired', 'other-tier' ]
 				: [] ),
 		] ) {
 			execFileSync(
@@ -284,7 +278,7 @@ try {
 	);
 
 	process.stdout.write(
-		`Package checks passed: ${ paid ? 'Free, Pro, and Enterprise' : 'Free' }, private dependencies, PSR-4 loading, runtime hooks, migration, exclusions, and source preservation.\n`
+		`Package checks passed: ${ paid ? 'Free and Pro with both license plans' : 'Free' }, private dependencies, PSR-4 loading, runtime hooks, migration, exclusions, and source preservation.\n`
 	);
 } finally {
 	fs.rmSync( source, { recursive: true, force: true } );

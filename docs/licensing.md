@@ -1,81 +1,63 @@
 # Pro and Enterprise licenses
 
-Free LDAP login needs no license. Pro and Enterprise use separate ZIPs built from the same private `pro/` source. Each paid ZIP has one fixed PaidCommunities product ID. All ZIPs use the same plugin folder.
+Free LDAP login needs no license. One paid ZIP, `simple-ldap-login-pro.zip`, contains the Pro and Enterprise features. The purchased child product controls access. Both packages use the same plugin folder.
 
-| Build | Annual price | Sites | Product ID | Plan ID |
+## Product catalog
+
+The parent product is **Simple LDAP Login**, ID `prd_9TSP2lBG2KzRAHhQ`. Activation, update checks, and plugin information use this ID. The parent holds the release for both plans. It is not sold.
+
+| Child product | Annual price | Sites | Product ID | Plan ID |
 | --- | --- | --- | --- | --- |
 | Pro | USD 99 | 1 | `prd_9QyrKxQpvZGrcCW8` | `plan_9R8xkMlq1nmCekmG` |
 | Enterprise | USD 499 | 1 | `prd_9R92jB1prxMfJR36` | `plan_9R937DcDDy4wMH4x` |
 
-The product family ID is `prgrp_9R8wuq4vA3Dtc9b8`. The inactive old Enterprise plan on the Pro product, `plan_9QysG8ogD3yHM8sO`, is retained for existing records. See the [catalog setup](product-plan.md#paidcommunities-catalog-setup). A plan name, billing plan ID, price, or submitted product field cannot enable a tier.
+Both child products were linked to the parent in PaidCommunities on 2026-11-17. The parent remains Draft, with no release assigned. The product family `prgrp_9R8wuq4vA3Dtc9b8` is separate from the parent product. Checkout uses the child product and its billing plan. A family ID, billing plan, price, or submitted product field cannot enable features.
 
-## Native SDK integration
+## SDK integration
 
-The Composer dependency is pinned to `paidcommunities/wordpress-sdk` `0.0.4`. Its upstream HEAD was verified as `4bfaef0967c01daf720fd5182d87fe91451ca20d` on 2026-11-02. The installed SDK and current upstream source match.
+The Composer dependency is pinned to `paidcommunities/wordpress-sdk` `0.0.5`. This version stores purchased product IDs during activation and update checks. See the [SDK tier guide](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/0.0.5/README.md) and [changelog](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/0.0.5/CHANGELOG.md).
 
-`Pro\PaidCommunities_Config` extends `PluginConfig`. It receives the main plugin file, fixed build product ID, version, and existing option name. The SDK registers its native activation/deactivation handlers, update controller, plugin information callback, assets, and response cache. The build adds `Update URI: https://paidcommunities.com` only to paid ZIPs. Free keeps WordPress.org updates. See the [SDK setup guide](https://paidcommunities.com/documentation/code-examples/wordpress-plugin/sdk-integration/) and [SDK reference](https://paidcommunities.com/documentation/sdks/wordpress-sdk/).
+`Pro\PaidCommunities_Config` extends `PluginConfig` and supplies the parent product ID. The native SDK handles activation, deactivation, updates, and plugin information. The paid ZIP uses `Update URI: https://paidcommunities.com`. Free keeps WordPress.org updates and has no license form.
 
-The React `LicenseActivation` component uses its default SDK API service. The PHP fallback also uses the SDK template and script. Both activation and deactivation go to the native `AdminAjaxController`; the plugin has no replacement activation API or HTTP client. Registration uses the product from PluginConfig. A submitted edition or product field is ignored.
+`SimpleLdapLogin\License` extends the SDK license. It stores the parent in `product_id` and the purchased children in `product_ids`. Its read/save/delete methods preserve the `sll_pro_license` option, encrypted activation secret, site address binding, and site/network scope. The original license key is not stored.
 
-`SimpleLdapLogin\License` extends the SDK License. Its read/save/delete overrides preserve the existing `sll_pro_license` option, encrypted secret, configured site binding, and site/network scope. These methods do not make service requests. The SDK supplies the status and redacted key. The original key is not stored. The SDK deletion behavior is retained, including deletion after a failed deactivation. A capability guard requires the appropriate site or network settings permission before the native handlers run.
+The plugin requires the parent record format. It does not migrate old child-bound records or infer access from an installed edition. Development sites with an old record must activate their key again.
 
-Feature access delegates to the SDK's `isActive()` method. Pro features require an active license for the installed product. Enterprise features also require the Enterprise build. Settings must enable optional features. Free includes no paid feature code. See the [feature table](product-plan.md#free-pro-and-enterprise-features).
+The activation component and PHP fallback use the native SDK handlers. Submitted product or plan fields are ignored. Capability and nonce checks run before changes. SDK 0.0.5 keeps the saved license when authorization fails. An authorized deactivation clears the record, including when its service request fails.
 
-## Scheduled and manual checks
+## Feature access and checks
 
-SDK 0.0.4 has no separate license scheduler or standalone validation service. It refreshes saved license status in `UpdateController::checkPluginUpdates()`, through WordPress's normal plugin-update checks. The plugin does not add an hourly license event. A small migration cleanup removes the old `sll_pro_license_check` event.
+The SDK supplies child IDs as `product_ids` during activation and as `license.product_ids` during update checks. `getProductIds()` and `hasProductId()` read the saved values. Pro features require active status and a known Pro or Enterprise child. Enterprise features require the Enterprise child. If both children are present, Enterprise takes priority. Settings must also enable optional features.
 
-WordPress normally schedules `wp_update_plugins` twice daily and can also check during update administration. The SDK owns the update request, status write, and 60-second response cache. WordPress cron still needs site traffic or a system task. Delayed cron delays license status changes. Login and feature checks read saved state and do not contact PaidCommunities.
-
-**Check license** clears the SDK's product/version cache entry and calls the same SDK update controller. It does not call an endpoint directly. Inactive licenses can be checked again, so a confirmed renewal restores features. A successful SDK save makes no second request. See the [SDK update controller](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/src/UpdateController.php).
-
-| SDK result | Feature behavior |
+| Service result | Feature behavior |
 | --- | --- |
-| Not activated or wrong build/product | Paid features stay off. |
-| Active Pro | Backup servers, SSO, custom fields, group roles, and profile updates can run. |
-| Active Enterprise | Pro features and scheduled jobs, multisite membership, and audit features can run. |
-| Confirmed expiry/inactive status | Paid features stop. Saved settings, records, and existing suspensions remain. |
-| Confirmed renewal | The SDK restores licensed features. |
-| Failed update/status request | Keep the last saved status. An expired license stays expired. |
+| Active Pro child | Pro features can run. |
+| Active Enterprise child | Pro and Enterprise features can run. |
+| Empty, missing, parent-only, or unrelated child IDs | Paid features stop. No previous plan is retained. |
+| Confirmed expired or inactive status | Paid features stop. |
+| Confirmed renewal or plan change | Saved access follows the returned children. |
+| Invalid response or failed service request | Keep the last saved status and access. |
 
-LDAP password login, account creation, login group restrictions, and local recovery stay available. Expiry does not end existing WordPress sessions. Enterprise controls are disabled without Enterprise access; their saved values remain.
+WordPress plugin-update checks refresh license status and child IDs. Login reads local state and makes no license request. **Check license** clears the SDK cache entry for the parent, version, and activation secret, then uses the same update controller. A successful activation or check makes one service request. The SDK also checks inactive licenses so that renewal can restore access.
 
-## Compatibility guards
+WordPress normally schedules update checks twice daily. Cron needs traffic or a system task. A delayed check delays plan changes. The plugin adds no separate license schedule.
 
-The plugin does not modify SDK vendor source. WordPress HTTP filters bound this product's SDK requests to ten seconds, block redirects, and limit response size. Invalid HTTP/JSON responses cannot overwrite saved status or put remote bodies in the SDK error log. Requests from other PaidCommunities plugins and the SDK download handler are left unchanged.
+HTTP filters limit this plugin's requests to ten seconds, block redirects, and limit response size. Malformed child IDs, unknown active result codes, and a mismatched parent slug are rejected. `invalid_product` overrides an active status. Missing child IDs are set to an empty list before the SDK saves the response, so a replacement key cannot inherit old access.
 
-One SDK 0.0.4 response guard is required: the live service can return `code: invalid_product` together with `license.status: active`. The SDK reads the status alone. The guard changes that denied product's status to inactive before the SDK processes its existing response. It sends no additional request and never tries another product. Unknown active codes or a mismatched response slug are rejected.
+The update callback suppresses results without a download and results for inactive licenses. Exceptions do not break the settings page. Other plugins' SDK requests and download handling remain unchanged.
 
-The update callback delegates to the SDK and suppresses incomplete/no-download results and updates for inactive licenses. It still runs the SDK check for inactive licenses, so renewal works. Exceptions cannot break the admin page. The SDK's HTML view remains unmodified during dependency isolation; adding a PHP namespace after its leading HTML would break native rendering.
+LDAP password login, account creation, group restrictions, and local recovery remain available. Existing suspensions, settings, and user data remain in place. Expiry does not end existing WordPress sessions.
 
-## Purchases and changing editions
+## Purchases and plan changes
 
-Free lists both plans and links to their annual checkout URLs. Opening the plugin screen makes no purchase request. PaidCommunities receives the key, site domain, plugin version, product ID, and server IP during activation. Later SDK checks use the activation secret. LDAP credentials and directory records are not sent.
+Free links to each child product's checkout. After purchase, install the paid ZIP from the receipt and activate the key. Both plans use that ZIP. Changing plans needs no package replacement.
 
-After purchase, install the ZIP for that plan at the existing plugin path and activate its matching key. Free does not install executable code. For Pro-to-Enterprise changes, deactivate the Pro key, install the Enterprise ZIP, and activate the Enterprise key. Checkout creates a new license; it does not change or cancel the Pro subscription. Manage subscriptions through PaidCommunities.
+**Get Enterprise** opens checkout for a new license. It does not change or cancel the Pro subscription. Manage that subscription through PaidCommunities. After purchase, deactivate the old key and activate the new key. A service change to an existing license takes effect on the next successful check.
 
-## Checks and release limits
+Activation sends the license key, site domain, plugin version, parent product ID, and server IP address. Later checks use the activation secret. LDAP credentials and directory records are not sent.
 
-`composer check:paid` runs the real SDK handlers and update controller with controlled WordPress HTTP responses. It checks both products and storage scopes, native nonce behavior, fixed product selection, one-request activation and status writes, update caching, expiry, renewal, malformed responses, copied sites, encryption, and local feature access. No custom license cron may be created. JavaScript tests verify that the activation component does not override the SDK API service.
+## Verification and release limits
 
-ZIP tests exercise native PHP template rendering and isolated SDK classes. Docker tests use the native activation handler and update controller in real WordPress with controlled service responses. The prior real service probes below establish the API behavior; they do not substitute for purchase and published-release tests of the current implementation.
+Source tests run the native SDK handlers and updater with controlled HTTP responses. They cover both child products and storage scopes, plan changes, missing and malformed child IDs, cache clearing, authorization failure, expiry, renewal, copied sites, and encrypted storage. Package tests check both plans in the same paid ZIP. Docker fixtures use that ZIP for the Pro and Enterprise test sites.
 
-Before release, test completed purchases, live expiry/renewal, refunds, cancellation, site limits, staging, and a published release download through the SDK. No release is assigned by this task. The pricing-page feature storage issue also remains in the [catalog notes](product-plan.md#paidcommunities-catalog-setup).
-
-## Product group and billing plan API test: 2026-11-02
-
-Both service-issued test keys were used with the WordPress client API. These were manual test licenses, not keys from completed checkout purchases. No payment was made.
-
-| Request | Result |
-| --- | --- |
-| Register with the key's assigned product ID | HTTP 200; domain ID and activation secret returned. |
-| Register with `product_id` set to `prgrp_9R8wuq4vA3Dtc9b8` | HTTP 400; product group is not assigned to the license. |
-| Register with only `product_group_id`, `group_id`, `plan_id`, or `billing_plan_id` | HTTP 400; `product_id` is required. |
-| Register with `product_id` set to a billing plan ID | HTTP 400; product is not assigned to the license. |
-| Authenticated update check with the group ID | HTTP 200 with no license data. It cannot establish access. |
-| Update check with the correct product and a valid, invalid, or other tier's `plan_id` or `billing_plan_id` | Same active result. These fields do not select or verify a plan. |
-| Authenticated domain detail or list | HTTP 404. |
-
-The update response provides only license status and activation limit. Both annual plans cover one site, so the limit cannot identify a tier. Account license endpoints did not return usable license data with a domain activation secret. Public dashboard code stores product IDs on licenses; plans and groups use separate account endpoints.
-
-No usable group or billing plan route was found in the exposed client API. Use three builds rather than trying product IDs in sequence. Pro uses `prd_9QyrKxQpvZGrcCW8`; Enterprise uses `prd_9R92jB1prxMfJR36`. All successful probe activations were removed. Do not put account API credentials in a distributed plugin. A published release and checkout tests remain required.
+Before release, test completed purchases, live plan changes, expiry, renewal, refunds, cancellation, site limits, staging, and a published parent release download. No release was published by this update. See the [release checklist](release-checklist.md).

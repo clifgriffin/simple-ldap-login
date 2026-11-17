@@ -15,7 +15,6 @@ final class Plugin {
 		add_action( 'init', array( self::class, 'load_translations' ) );
 		$settings = new Settings();
 		$settings->migrate();
-		( new License( $settings ) )->register();
 		$client = new Ldap_Client( $settings );
 		$auth   = new Authenticator( $settings, $client );
 		$auth->register();

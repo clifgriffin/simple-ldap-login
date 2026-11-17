@@ -1343,26 +1343,6 @@ msgstr ""
 "doğrulaması gerekir. Çoklu site kuralları ağ üzerinden etkinleştirme "
 "gerektirir."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"Kayıtlı lisansınızın planı kontrol edilmelidir. Pro/Enterprise yükleyin, "
-"ardından Lisans sekmesinden Lisansı kontrol et seçeneğini seçin. Planınıza "
-"uygun ZIP dosyasını kullanın."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Satın aldıktan sonra Free yerine makbuzunuzdaki Pro/Enterprise ZIP "
-"dosyasını yükleyin. Ardından Pro/Enterprise içindeki Lisans sekmesinden "
-"lisansınızı etkinleştirin. LDAP ayarlarınız korunur. Planınıza uygun ZIP "
-"dosyasını kullanın."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1434,18 +1414,6 @@ msgid ""
 msgstr ""
 "Enterprise, zamanlanmış hesap içe aktarma ve erişim kaldırma, çoklu site "
 "üyelik kuralları ve CSV dışa aktarmalı denetim geçmişini ekler."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Enterprise edin, yeni bir lisans için ödeme sayfasını açar. Pro "
-"aboneliğinizi değiştirmez veya iptal etmez. Bu aboneliği PaidCommunities "
-"üzerinden ayrı olarak yönetin. Satın aldıktan sonra bu anahtarı devre dışı "
-"bırakın, Enterprise ZIP dosyasını yükleyin ve yeni anahtarı etkinleştirin."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1572,3 +1540,24 @@ msgstr "Gönderilen ayarları kontrol edin. Hiçbir değişiklik kaydedilmedi."
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Kontrol edin %s. Hiçbir değişiklik kaydedilmedi."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Makbuzunuzdaki ücretli ZIP dosyasını yükleyin. Lisans sekmesinde "
+"anahtarınızı etkinleştirin veya Lisansı kontrol et seçeneğini seçin. LDAP "
+"ayarlarınız korunur."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Enterprise edin, yeni bir lisans için ödeme sayfasını açar. Pro "
+"aboneliğinizi değiştirmez veya iptal etmez. Bu aboneliği PaidCommunities "
+"üzerinden ayrı olarak yönetin. Satın aldıktan sonra bu anahtarı devre dışı "
+"bırakın ve yeni anahtarı etkinleştirin."

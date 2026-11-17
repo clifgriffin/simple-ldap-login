@@ -12,16 +12,16 @@ This command runs source checks, coding standards, asset checks, package checks,
 
 ## Configuration selection
 
-The public release matrix checks 12 Free configurations. The paid matrix checks 36 configurations across all three editions:
+The public release matrix checks 12 Free configurations. The paid matrix checks 36 configurations across Free and both paid plans:
 
 | Setting | Values |
 | --- | --- |
-| Package | Free, Pro, Enterprise |
+| Package and plan | Free; Pro ZIP with a Pro license; Pro ZIP with an Enterprise license |
 | PHP and WordPress | PHP 8.1 with WordPress 6.5; PHP 8.5 with the current WordPress image |
 | Directory | OpenLDAP, Samba AD |
 | Installation | Single site; network activation; site-only activation in multisite |
 
-The source CI job also runs on each PHP minor version from 8.1 through 8.5. Package tests check Free, Pro, and Enterprise with fresh, schema 2, and 1.x settings in site and network scope.
+The source CI job also runs on each PHP minor version from 8.1 through 8.5. Package tests check Free and the paid ZIP with fresh, schema 2, and 1.x settings in site and network scope. Both paid plans use that ZIP.
 
 Within each core configuration, the tests change selected settings and check their results. They cover both outcomes for important access controls and combine settings where one can affect another. They do not run every possible combination of fields.
 
@@ -43,7 +43,7 @@ Within each core configuration, the tests change selected settings and check the
 | Audit | Completed login events, fixed event names, numeric IDs only, private storage, scope isolation, retention, paged CSV export, capability and nonce checks | `pro/tests/features.php`, `tests/admin.php`, `pro/tests/docker/pro-features.php` |
 | Profile and metadata | Default and custom attributes, Pro string and number values, custom suffixes, local edit retention, changed mapped values, protected WordPress keys, Free feature absence | `tests/run.php`, `tests/auth.php`, `tests/docker/integration.php` |
 | Server SSO | SSO on/off, password login off, missing or invalid identity/service account, group denial, user and later login filter denial, existing session, password whitespace normalization | `tests/docker/http-check.php` |
-| Paid licenses | Native SDK activation/deactivation, WordPress update hooks, SDK caching, expiry, renewal, inactive and missing licenses, failed checks, encrypted secrets, site and network scope, copied sites, fixed product IDs, mismatched tier keys, permissions, and retained LDAP password login | `pro/tests/licenses.php`, `tests/admin.php`, `tests/package-runtime.php`, `tests/docker/licenses.php`, `tests/docker/http-check.php` |
+| Paid licenses | Native SDK activation/deactivation, WordPress update hooks, SDK caching, expiry, renewal, inactive and missing licenses, failed checks, encrypted secrets, site and network scope, copied sites, parent product requests, returned child IDs, plan changes, missing and malformed child IDs, permissions, and retained LDAP password login | `pro/tests/licenses.php`, `tests/admin.php`, `tests/package-runtime.php`, `tests/docker/licenses.php`, `tests/docker/http-check.php` |
 | SSO request context | GET, POST, JSON, login page, AJAX, cron, XML-RPC, CLI, forged identity headers, auth cookies set only after success | `tests/docker/http-check.php` |
 | Migration | Both old option formats, schema 2 to 3 recovery policy, false and custom values, old encrypted passwords, backup, repeat migration, malformed data | `tests/run.php`, `tests/docker/migration.php` |
 | Package replacement | 1.x settings to Pro with LDAP login, SSO lookup, and metadata updates; Free to Pro, full package updates and replacements, blocked reduced Free update, deliberate inactive downgrade, activation and user data retention after shutdown | `pro/tests/upgrades.php`, `tests/docker/upgrades.php` |

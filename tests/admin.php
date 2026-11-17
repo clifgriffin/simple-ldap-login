@@ -230,17 +230,17 @@ function trailingslashit( $value ) { return rtrim( $value, '/' ) . '/'; }
 						admin_check( ! $GLOBALS['sll_commerce_scripts'], 'Free does not load commerce scripts.' );
 						$target = $settings->network ? 'sll_admin_network_options' : 'sll_admin_options';
 						foreach ( array( 'active', 'expired' ) as $status ) {
-							$GLOBALS[ $target ]['sll_pro_license'] = array( 'status' => $status, 'product_id' => SimpleLdapLogin\License::PRODUCT, 'secret' => SimpleLdapLogin\Secrets::encrypt( 'never-render-license-secret' ), 'domain_id' => 'dom_test', 'site_url' => $settings->network ? network_home_url() : home_url() );
+							$GLOBALS[ $target ]['sll_pro_license'] = array( 'status' => $status, 'product_id' => SimpleLdapLogin\License::PARENT_PRODUCT, 'product_ids' => array( SimpleLdapLogin\License::PRO_PRODUCT ), 'secret' => SimpleLdapLogin\Secrets::encrypt( 'never-render-license-secret' ), 'domain_id' => 'dom_test', 'site_url' => $settings->network ? network_home_url() : home_url() );
 							ob_start(); $admin->render(); $saved_license_html = ob_get_clean();
-							admin_check( ! str_contains( $saved_license_html, '<h2>License</h2>' ) && ! str_contains( $saved_license_html, 'Check license' ) && str_contains( $saved_license_html, 'Use the ZIP for your plan' ), 'Free keeps installation instructions without license controls or notices for a retained ' . $status . ' license.' );
+							admin_check( ! str_contains( $saved_license_html, '<h2>License</h2>' ) && ! str_contains( $saved_license_html, 'sll-license-form' ) && str_contains( $saved_license_html, 'Install the paid ZIP from your receipt' ), 'Free keeps installation instructions without license controls or notices for a retained ' . $status . ' license.' );
 							admin_check( ( 'expired' === $status ) === str_contains( $saved_license_html, '>Buy Pro' ), 'A retained active license hides repeat purchase offers.' );
 						}
-						$GLOBALS[ $target ]['sll_pro_license'] = array( 'status' => 'active', 'product_id' => SimpleLdapLogin\License::ENTERPRISE_PRODUCT, 'secret' => SimpleLdapLogin\Secrets::encrypt( 'never-render-license-secret' ), 'domain_id' => 'dom_test', 'site_url' => $settings->network ? network_home_url() : home_url() );
+						$GLOBALS[ $target ]['sll_pro_license'] = array( 'status' => 'active', 'product_id' => SimpleLdapLogin\License::PARENT_PRODUCT, 'product_ids' => array( SimpleLdapLogin\License::ENTERPRISE_PRODUCT ), 'secret' => SimpleLdapLogin\Secrets::encrypt( 'never-render-license-secret' ), 'domain_id' => 'dom_test', 'site_url' => $settings->network ? network_home_url() : home_url() );
 						ob_start(); $admin->render(); $enterprise_html = ob_get_clean();
 						admin_check( ! str_contains( $enterprise_html, '>Buy Pro' ) && ! str_contains( $enterprise_html, '>Buy Enterprise' ) && ! str_contains( $enterprise_html, 'Get Enterprise' ), 'A retained Enterprise license does not show another purchase offer.' );
-						unset( $GLOBALS[ $target ]['sll_pro_license']['product_id'] );
+						unset( $GLOBALS[ $target ]['sll_pro_license']['product_ids'] );
 						ob_start(); $admin->render(); $unknown_plan_html = ob_get_clean();
-						admin_check( str_contains( $unknown_plan_html, 'select Check license on the License tab' ) && ! str_contains( $unknown_plan_html, '>Buy Pro' ) && ! str_contains( $unknown_plan_html, '>Buy Enterprise' ), 'A retained license with no plan gets check instructions instead of another purchase offer.' );
+						admin_check( str_contains( $unknown_plan_html, 'activate your key or select Check license' ) && ! str_contains( $unknown_plan_html, '>Buy Pro' ) && ! str_contains( $unknown_plan_html, '>Buy Enterprise' ), 'A retained license with no plan gets check instructions instead of another purchase offer.' );
 						unset( $GLOBALS[ $target ]['sll_pro_license'] );
 					} else {
 						admin_check( ! str_contains( $html, '>Buy Pro' ) && ! str_contains( $html, 'sll-pro-hero' ), 'Pro has license controls without purchase offers.' );

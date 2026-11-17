@@ -8,9 +8,9 @@ Use Active Directory or OpenLDAP accounts to log in to WordPress. The plugin req
 
 Version 2.0 is in development. Complete the [release checks](docs/release-checklist.md) before production use. Source checks use simulated directory responses. Docker tests use real WordPress, MariaDB, OpenLDAP, Samba AD, and Apache server sign-on. Microsoft AD and Kerberos still need deployment tests.
 
-Free includes password login, account creation, required groups, nested and primary AD groups, standard profile attributes, network settings, and one LDAP server. Pro costs USD 99 per year and adds backup LDAP servers, server SSO, custom metadata mappings, group role rules, and profile updates. Enterprise costs USD 499 per year and adds scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. Both paid plans cover one site. Each tier has its own ZIP.
+Free includes password login, account creation, required groups, nested and primary AD groups, standard profile attributes, network settings, and one LDAP server. Pro costs USD 99 per year and adds backup LDAP servers, server SSO, custom metadata mappings, group role rules, and profile updates. Enterprise costs USD 499 per year and adds scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. Both paid plans cover one site. Both paid plans use the same Pro ZIP.
 
-For a direct upgrade from 1.x, install the Pro or Enterprise ZIP and activate its matching license if the site uses backup LDAP servers, server SSO, or custom user fields. Install Free for LDAP password login without those features. Test the upgrade on a site copy and keep a working local administrator account.
+For a direct upgrade from 1.x, install the Pro ZIP and activate a Pro or Enterprise license if the site uses backup LDAP servers, server SSO, or custom user fields. Install Free for LDAP password login without those features. Test the upgrade on a site copy and keep a working local administrator account.
 
 ## Development
 
@@ -48,8 +48,7 @@ The ZIPs in `dist/` are:
 | Command | ZIP | Contents |
 | --- | --- | --- |
 | `build:free` | `simple-ldap-login.zip` | Basic LDAP login; excludes SSO and custom metadata code |
-| `build:pro` | `simple-ldap-login-pro.zip` | Pro features with a Pro license |
-| `build:enterprise` | `simple-ldap-login-enterprise.zip` | Pro and Enterprise features with an Enterprise license |
+| `build:pro` | `simple-ldap-login-pro.zip` | Pro and Enterprise features; the purchased child product controls access |
 
 Every ZIP contains the `simple-ldap-login` folder and `Simple-LDAP-Login.php` entry file. Install one edition. It replaces the existing package and does not require an add-on. `npm run plugin-zip` builds Free.
 
@@ -87,7 +86,7 @@ Use `git status` for shared changes and `git -C pro status` for paid changes. Co
 
 Public CI checks Free without private credentials. The paid repo has its own workflow that checks out this public repo, installs itself at `pro/`, tests all editions, and saves build artifacts with both commit IDs. It does not push or publish releases. Its `CORE_REF` variable or manual `core_ref` input can select a public commit. See the paid repo's `README.md` for local setup and release commands.
 
-The shared Composer manifest includes the PaidCommunities SDK. Free shows direct plan checkout links without a license form or external scripts. Each paid build uses the native SDK activation handlers and a stored SDK license for its fixed product.
+The shared Composer manifest includes the PaidCommunities SDK. Free shows direct plan checkout links without a license form or external scripts. The paid build uses the native SDK handlers with the parent product ID. Stored child product IDs control feature access.
 
 `pro/bootstrap.php` registers the `SimpleLdapLogin\Pro\` namespace with the shared Composer autoloader and starts the paid features through `sll_loaded`. Run Composer from the public root for all editions. Paid ZIPs add the bootstrap, feature classes, and assets to the shared package. Free excludes the paid source and keeps WordPress.org updates.
 
@@ -97,7 +96,7 @@ The shared Composer manifest includes the PaidCommunities SDK. Free shows direct
 
 The plugin keeps its entry file, `Simple-LDAP-Login.php`, and settings option, `sll_settings`. It uses the original site or network scope. Migration reads the older `simpleldap_*` options, makes one `sll_settings_backup_v1` backup, and keeps the old options and unknown settings keys. A save changes only the submitted fields.
 
-There are three packages: Free, Pro, and Enterprise. Each paid package checks one fixed product ID. No eligibility flag or separate migration package is required. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro or Enterprise ZIP and activate its matching license to retain those features. Free keeps the saved values and shows a notice if they are configured, but it cannot run code that is absent from its ZIP.
+There are two packages: Free and Pro. The Pro ZIP supports both paid plans and checks one parent product ID. No eligibility flag or separate migration package is required. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro ZIP and activate a Pro or Enterprise license to retain those features. Free keeps the saved values and shows a notice if they are configured, but it cannot run code that is absent from its ZIP.
 
 An active Pro installation rejects an incoming ZIP that lacks the Pro files. If WordPress deactivated the plugin before this check, the guard restores its original activation scope. To choose Free, deactivate Pro before installing Free.
 
@@ -141,14 +140,14 @@ Extensions can register through `sll_loaded`, which supplies the settings and au
 
 ## Product plan
 
-Pro includes backup LDAP servers, server SSO, custom user fields, group role rules, and profile updates. Enterprise includes Pro plus scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro or Enterprise ZIP and activate its matching license. Central network settings remain free. Multiple independent directories and network configuration templates remain planned features.
+Pro includes backup LDAP servers, server SSO, custom user fields, group role rules, and profile updates. Enterprise includes Pro plus scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro ZIP and activate a Pro or Enterprise license. Central network settings remain free. Multiple independent directories and network configuration templates remain planned features.
 
-PaidCommunities manages purchases, license activation, and status checks. Free has a Go Pro tab with both plan feature lists and direct checkout links. It has no license form and loads no purchase service scripts. Pro replaces Free in the same plugin folder. Its License tab shows the verified plan and lets the administrator select the purchased plan when activating a key. That choice selects the registration product; the authenticated service response controls feature access. The license client uses SDK services with a checked HTTP client and license handlers. It does not register the SDK's unsafe admin handlers. Automatic updates and live account checks remain open in the [product plan](docs/product-plan.md).
+PaidCommunities manages purchases, license activation, and status checks. Free has a Go Pro tab with both plan feature lists and direct checkout links. It has no license form and loads no purchase service scripts. Pro replaces Free in the same plugin folder. Its License tab shows the plan returned by PaidCommunities. The SDK checks the parent product and saves the purchased child IDs. Native SDK handlers manage activation and deactivation. Live purchase and published release tests remain required. See the [product plan](docs/product-plan.md).
 
 All editions use GPL-2.0-or-later. Paid features require an active license for the correct product. A service error keeps the last verified status and product access; it does not activate an expired license. Expiry does not end existing WordPress sessions or delete settings. Without Enterprise, saved Enterprise settings stay in place and its controls link to the License tab.
 
-Checkout runs on PaidCommunities when an administrator selects a purchase link. After purchase, install the matching Pro or Enterprise ZIP from the receipt at the same plugin path and activate the key on the License tab. A retained license record stays in place when packages are replaced. Free has no activation controls and cannot run paid feature code.
+Checkout runs on PaidCommunities when an administrator selects a purchase link. After purchase, install the paid ZIP from the receipt at the same plugin path and activate the key on the License tab. A retained license record stays in place when packages are replaced. Free has no activation controls and cannot run paid feature code.
 
-For an active Pro license, **Get Enterprise** opens checkout for a new Enterprise license. It does not change or cancel the Pro subscription. Manage the Pro subscription separately. After purchase, deactivate the Pro key, install the Enterprise ZIP, and activate the Enterprise key.
+For an active Pro license, **Get Enterprise** opens checkout for a new Enterprise license. It does not change or cancel the Pro subscription. Manage the Pro subscription separately. After purchase, deactivate the Pro key and activate the Enterprise key.
 
 See [paid account features](docs/pro-features.md) for feature settings, scheduled task requirements, and access rules.

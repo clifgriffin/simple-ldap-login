@@ -4,7 +4,7 @@ Research date: 2026-10-28. Package plan updated: 2026-11-02.
 
 ## Release decision
 
-Build Free, Pro, and Enterprise from one codebase. Sell each paid ZIP through its matching product below. Central network settings stay free. The paid package checks verified product access and enables the features in that plan.
+Build Free and Pro from one codebase. Sell Pro and Enterprise plans as child products of one parent. Both plans use the same paid ZIP. Central network settings stay free. The paid package checks verified product access and enables the features in that plan.
 
 The 1.x upgrade path is narrow. Preserve saved settings, directory credentials, login rules, administrator recovery, and user data. Sites that use backup LDAP servers, SSO, or custom user fields must upgrade directly to Pro. There is no separate Legacy package, Transition package, or eligibility grant.
 
@@ -44,41 +44,40 @@ Other possible Pro work includes integrations and new identity protocols. Decide
 
 Do not make security fixes, TLS, recovery, or basic group restrictions paid features. Do not add user count or login count limits to free installations.
 
-Use a separate ZIP for each tier. Pro costs USD 99 per year for one site. Enterprise costs USD 499 per year for one site. PaidCommunities uses a separate product for each plan, grouped in one product family. Willingness to pay has not been tested.
+Use one paid ZIP for both tiers. Pro costs USD 99 per year for one site. Enterprise costs USD 499 per year for one site. PaidCommunities uses a separate product for each plan, linked to one parent product. The product family remains separate. Willingness to pay has not been tested.
 
 ### Implementation status and checks before sales
 
-- Completed: check each build through its fixed authenticated product request, reject `invalid_product` even when the license status is active, save the verified product in local license state, and keep remote requests outside login. Real test keys passed activation, refresh, deactivation, and Pro denial for Enterprise on 2026-11-02.
+- Completed: check the parent product, save the returned child product IDs, reject `invalid_product` even when status is active, and keep service requests outside login.
 - Completed: include backup LDAP servers, SSO, custom user fields, group role rules, and profile updates in Pro. Require Enterprise for scheduled jobs, multisite membership, and audit history, retention, and CSV export.
 - Completed: show both feature lists and direct checkout links in Free. Show the verified plan and Enterprise purchase prompt in the paid License tab.
-- Completed: test product access, fixed build product IDs, missing and unknown products, renewal, expiry, service errors, and retained account suspensions with controlled responses.
+- Completed: test product access, the parent product ID and returned child IDs, missing and unknown products, renewal, expiry, service errors, and retained account suspensions with controlled responses.
 - Pending: live PaidCommunities purchases and product changes, refunds, cancellation, site limits, staging, network activation, and export tests.
 - Completed: initialize PluginConfig, connect its update controller to the paid package update URI, and bridge SDK license storage to encrypted site or network records.
 - Pending: a published release download and installation test, and the pricing-page feature storage fix. No release is assigned by this task.
 
-Activation uses one fixed product ID for the installed build. A mismatched key stops activation. There is no retry with another product. Only a verified active entitlement enables a feature. Missing or unknown products keep paid features off and show a license-check prompt. A service error keeps the last verified state. Enterprise controls are disabled for Pro and link to the License tab; saved values remain. The pricing-page editor still does not retain its saved feature cards. See the catalog issue below.
+Activation uses the parent product ID. The returned child product IDs select the paid plan. There is no retry with another product. Only a verified active entitlement enables a feature. Missing or unknown products keep paid features off and show a license-check prompt. A service error keeps the last verified state. Enterprise controls are disabled for Pro and link to the License tab; saved values remain. The pricing-page editor still does not retain its saved feature cards. See the catalog issue below.
 
 ## Package design
 
 The free package keeps the `simple-ldap-login` directory and `Simple-LDAP-Login.php` entry file. Continue its WordPress.org update path. Use Composer for dependency declarations, autoloading, and development checks. Include the required production files in the release ZIP; site owners must not run Composer.
 
-Maintain one codebase and build three packages:
+Maintain one codebase and build two packages:
 
 | Package | Purpose | Update path |
 | --- | --- | --- |
 | Free | LDAP password login and the shared features listed above | WordPress.org |
-| Pro | Pro features with a Pro product license | PaidCommunities SDK; published release update test pending |
-| Enterprise | Pro and Enterprise features with an Enterprise product license | PaidCommunities SDK; published release update test pending |
+| Pro | Pro or Enterprise features, selected by the purchased child product | PaidCommunities SDK through the parent product; published release update test pending |
 
-All three use the `simple-ldap-login` folder and `Simple-LDAP-Login.php` entry file. Install one package. Pro replaces Free and does not need an add-on.
+Both use the `simple-ldap-login` folder and `Simple-LDAP-Login.php` entry file. Install one package. Pro replaces Free and does not need an add-on.
 
-Keep Pro code in `pro/`, outside the Free ZIP. `build:free`, `build:pro`, and `build:enterprise` use temporary folders and `wp-scripts plugin-zip`. The default `npm run plugin-zip` builds Free. Shared classes use the `SimpleLdapLogin\` PSR-4 namespace; Pro classes use `SimpleLdapLogin\Pro\`. Pro has its own Composer manifest and lock file.
+Keep Pro code in `pro/`, outside the Free ZIP. `build:free` and `build:pro` use temporary folders and `wp-scripts plugin-zip`. The default `npm run plugin-zip` builds Free. Shared classes use the `SimpleLdapLogin\` PSR-4 namespace; Pro classes use `SimpleLdapLogin\Pro\`. Both builds use the shared Composer manifest and lock file.
 
 Use PaidCommunities for Pro licensing, downloads, and updates. Each paid package uses `Update URI: https://paidcommunities.com` and initializes the SDK update controller. Free retains its WordPress.org update path. Test an actual published release download and installation before public distribution.
 
 ## Upgrades from 1.x
 
-For LDAP password login, upgrade to any edition. If SSO is enabled or custom user fields are configured, install the matching Pro or Enterprise ZIP directly. Do not first install Free and assume those features will keep working. Free retains their settings and shows an administrator notice, but does not include their implementation.
+For LDAP password login, upgrade to any edition. If SSO is enabled or custom user fields are configured, install the Pro ZIP directly. Do not first install Free and assume those features will keep working. Free retains their settings and shows an administrator notice, but does not include their implementation.
 
 Test the direct upgrade on a site copy. Keep the old settings and a migration backup in their original scope. Check LDAP password login, SSO when used, metadata values and local edits, required groups, and local administrator recovery. The emergency `SLL_DISABLE_LDAP` switch remains available.
 
@@ -130,11 +129,13 @@ Use PaidCommunities for Pro. Complete the SDK, outage, and data export checks be
 
 ### PaidCommunities catalog setup
 
-Updated on 2026-10-30:
+Updated on 2026-11-17:
+
+- Parent product: [Simple LDAP Login](https://admin.paidcommunities.com/products/prd_9TSP2lBG2KzRAHhQ), ID `prd_9TSP2lBG2KzRAHhQ`. Status: Draft, without a release. Pro and Enterprise are linked children. The parent holds the shared paid release. It is not sold.
 
 - Pro product: [Simple LDAP Login Pro](https://admin.paidcommunities.com/products/prd_9QyrKxQpvZGrcCW8), ID `prd_9QyrKxQpvZGrcCW8`, slug `simple-ldap-login-pro`.
 - Pro annual plan: `plan_9R8xkMlq1nmCekmG`, USD 99 per year, one site. Pro remains the default purchase choice, as the user requested.
-- Enterprise product: [Simple LDAP Login Enterprise](https://admin.paidcommunities.com/products/prd_9R92jB1prxMfJR36), ID `prd_9R92jB1prxMfJR36`. Status: Draft, without a release.
+- Enterprise product: [Simple LDAP Login Enterprise](https://admin.paidcommunities.com/products/prd_9R92jB1prxMfJR36), ID `prd_9R92jB1prxMfJR36`. Status: Published; uses the parent release.
 - Enterprise annual plan: `plan_9R937DcDDy4wMH4x`, USD 499 per year, one site.
 - Product family: **Simple LDAP Login**, ID `prgrp_9R8wuq4vA3Dtc9b8`, with exactly the Pro and Enterprise products. The name and membership were verified after reload. Separate products carry separate feature entitlements. See [product families](https://paidcommunities.com/documentation/product-families/).
 - The previous USD 499 plan, `plan_9QysG8ogD3yHM8sO`, remains under the Pro product for existing records. Its Inactive status was verified in the dashboard.
@@ -175,13 +176,11 @@ EDD documents local and staging exceptions. It can export keys, status, customer
 
 PaidCommunities documents the Composer package `paidcommunities/wordpress-sdk`, activation controls, and update checks. Each paid ZIP uses its services for activation, status, and product access checks. It reads the saved verified product to enable the correct features. It never makes a service request during login. Its domain example includes site, version, IP address, and check times. [PaidCommunities WordPress SDK](https://paidcommunities.com/documentation/sdks/wordpress-sdk/)
 
-The upgrade from Free is purchase through the Go Pro tab, receipt download, and installation of the matching paid ZIP at the existing plugin path, without a separate add-on. Free uses direct checkout links. The paid ZIP uses the official activation component with fixed build product IDs. First-time installation uses the WordPress ZIP upload screen; license activation does not install code. The reviewed SDK paths handle license activation and updates; their release scripts build the SDK itself. Check the hosted deployment tools before adding equivalent build or installation code here. This does not change the choice of PaidCommunities.
+The upgrade from Free is purchase through the Go Pro tab, receipt download, and installation of the paid ZIP at the existing plugin path, without a separate add-on. Free uses direct checkout links. The paid ZIP uses the official activation component with the parent product ID and returned child IDs. First-time installation uses the WordPress ZIP upload screen; license activation does not install code. The reviewed SDK paths handle license activation and updates; their release scripts build the SDK itself. Check the hosted deployment tools before adding equivalent build or installation code here. This does not change the choice of PaidCommunities.
 
-The SDK review used commit `4bfaef0967c01daf720fd5182d87fe91451ca20d`. Its `VERSION` file says `0.0.4`. The manifest declares MIT and no minimum PHP version. Test that version on PHP 8.1. The GitHub releases list was empty when checked. [SDK source](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/tree/4bfaef0967c01daf720fd5182d87fe91451ca20d), [manifest](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/composer.json)
+The SDK is pinned to `0.0.5`. It stores child product IDs from activation and update responses. SDK authorization failures keep the saved license. Its update cache includes the activation secret. The plugin uses the native handlers and encrypted site or network storage. See the [SDK changelog](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/0.0.5/CHANGELOG.md).
 
-The SDK deactivation handler deletes local license data after an exception, including a failed nonce or permission check. A local test confirmed deletion with a missing nonce. The paid package initializes the SDK and retains that deletion behavior by design. An SDK license adapter applies its writes and deletions to the encrypted record in the current site or network scope. The activation component and PHP fallback use the native SDK handlers for the installed product. Status writes use the SDK update controller without duplicate requests. Free has no activation form. The SDK dependency is pinned at `0.0.4`. [Inspected handler](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/src/Admin/AdminAjaxController.php)
-
-The update controller catches API exceptions without deleting stored license data. Its default response cache lasts 60 seconds, and its HTTP client has a 30-second timeout. The plugin limits SDK HTTP requests to ten seconds through WordPress filters. Controlled outage tests cover the native handlers and updater. SDK 0.0.4 has no separate license scheduler; it uses WordPress plugin-update checks. Keep license requests outside login and keep login working during remote errors. [Update controller](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/src/UpdateController.php), [cache](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/src/Cache.php), [HTTP client](https://github.com/paidcommunities/paidcommunities-wordpress-sdk/blob/4bfaef0967c01daf720fd5182d87fe91451ca20d/src/HttpClient/WordPressClient.php)
+The SDK refreshes license data during WordPress plugin-update checks. The plugin limits its requests to ten seconds and rejects malformed responses. Login reads local status and child IDs. Service errors keep the last verified state. Missing child IDs remove paid access. See the [license implementation](licensing.md).
 
 Before the PaidCommunities integration ships, confirm these points with the provider:
 
@@ -205,6 +204,6 @@ Request only the data needed for license validation and updates. Never send LDAP
 4. Publish Free and start Pro sales after the release and service checks pass. State clearly that 1.x sites using backup LDAP servers, SSO, or custom user fields need Pro.
 5. Build and test later Pro features separately. Advertise each only after it is available.
 
-## Final API decision: 2026-11-02
+## Parent product update: 2026-11-17
 
-Live client API probes found no usable product group or billing plan route. Group registration fails, and update checks ignore plan fields. Use separate Free, Pro, and Enterprise ZIPs with one fixed product ID per paid build. Keep the shared paid code in `pro/`. See the [request results](licensing.md#product-group-and-billing-plan-api-test-2026-11-02).
+The API and SDK now support a parent product with child products. Use the parent for activation and releases. Use the purchased child IDs for feature checks. Both paid plans use one Pro ZIP. The previous fixed-product license format and Enterprise ZIP are not supported. Existing development activations must be activated again. See [licensing](licensing.md).

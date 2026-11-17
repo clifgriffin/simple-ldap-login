@@ -8,7 +8,7 @@
         "ext-ldap": "*",
         "ext-openssl": "*",
         "directorytree/ldaprecord": "^4.1",
-        "paidcommunities/wordpress-sdk": "0.0.4"
+        "paidcommunities/wordpress-sdk": "0.0.5"
     },
     "require-dev": {
         "wp-coding-standards/wpcs": "^3.3",

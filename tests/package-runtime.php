@@ -12,7 +12,7 @@ $sll_meta = array();
 $sll_activation = null;
 $sll_network = in_array( $sll_scenario, array( 'network', 'v1-network', 'pro-network' ), true );
 $sll_existing = 'fresh' !== $sll_scenario;
-$sll_licensed = ! in_array( $sll_scenario, array( 'unlicensed', 'expired', 'wrong-tier' ), true );
+$sll_licensed = ! in_array( $sll_scenario, array( 'unlicensed', 'expired' ), true );
 define( 'HOUR_IN_SECONDS', 3600 );
 
 // Other plugins can load different dependency versions before this plugin.
@@ -106,8 +106,8 @@ if ( $sll_existing ) {
 }
 // A test activation record. No credentials or license bypass ship in either ZIP.
 $sll_pro_license = 'pro' === $sll_edition;
-if ( 'wrong-tier' === $sll_scenario ) { $sll_pro_license = ! $sll_pro_license; }
-$sll_test_license = array( 'product_id' => $sll_pro_license ? 'prd_9QyrKxQpvZGrcCW8' : 'prd_9R92jB1prxMfJR36', 'status' => 'expired' === $sll_scenario ? 'expired' : 'active', 'secret' => 'test-secret', 'domain_id' => 'dom_test', 'site_url' => $sll_network ? network_home_url() : home_url() );
+if ( 'other-tier' === $sll_scenario ) { $sll_pro_license = ! $sll_pro_license; }
+$sll_test_license = array( 'product_id' => 'prd_9TSP2lBG2KzRAHhQ', 'product_ids' => array( $sll_pro_license ? 'prd_9QyrKxQpvZGrcCW8' : 'prd_9R92jB1prxMfJR36' ), 'status' => 'expired' === $sll_scenario ? 'expired' : 'active', 'secret' => 'test-secret', 'domain_id' => 'dom_test', 'site_url' => $sll_network ? network_home_url() : home_url() );
 require $sll_package_dir . '/Simple-LDAP-Login.php';
 $sll_test_license['secret'] = SimpleLdapLogin\Secrets::encrypt( 'test-secret' );
 if ( 'unlicensed' !== $sll_scenario ) {
@@ -202,7 +202,7 @@ $sll_commerce = new SimpleLdapLogin\Commerce( $sll_settings );
 ob_start();
 $sll_commerce->license( new SimpleLdapLogin\Admin( $sll_settings, new SimpleLdapLogin\Ldap_Client( $sll_settings ) ) );
 $sll_license_html = ob_get_clean();
-package_check( str_contains( $sll_license_html, 'Use the ZIP for your plan' ) === ! $sll_full, 'Only Free shows installation instructions for the paid ZIP.' );
+package_check( str_contains( $sll_license_html, 'Install the paid ZIP from your receipt' ) === ! $sll_full, 'Only Free shows installation instructions for the paid ZIP.' );
 package_check( str_contains( $sll_license_html, 'sll-license-component' ) === $sll_full, 'Only the paid package renders the license activation component.' );
 package_check( 'https://checkout.paidcommunities.com/checkout/prd_9QyrKxQpvZGrcCW8?plan=plan_9R8xkMlq1nmCekmG' === SimpleLdapLogin\Commerce::checkout_url() && 'https://checkout.paidcommunities.com/checkout/prd_9R92jB1prxMfJR36?plan=plan_9R937DcDDy4wMH4x' === SimpleLdapLogin\Commerce::checkout_url( 'enterprise' ), 'The built package maps each edition to its own product and annual plan.' );
 if ( ! $sll_full ) {

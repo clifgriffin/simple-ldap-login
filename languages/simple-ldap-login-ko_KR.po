@@ -1227,23 +1227,6 @@ msgstr ""
 "예약 작업은 WordPress cron을 사용하며 사이트 방문 또는 시스템 작업이 필요합니다. 통합 로그인에는 웹 서버 인증이 "
 "필요합니다. 멀티사이트 규칙에는 네트워크 활성화가 필요합니다."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"저장된 라이선스의 요금제를 확인해야 합니다. Pro/Enterprise를 설치한 다음 라이선스 탭에서 라이선스 확인을 선택하세요. "
-"요금제에 맞는 ZIP을 사용하세요."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"구매 후 Free를 영수증의 Pro/Enterprise ZIP으로 교체하세요. 그런 다음 Pro/Enterprise의 라이선스 탭에서 "
-"라이선스를 활성화하세요. LDAP 설정은 유지됩니다. 요금제에 맞는 ZIP을 사용하세요."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1310,17 +1293,6 @@ msgid ""
 "Enterprise adds scheduled account import and access removal, multisite "
 "membership rules, and audit history with CSV export."
 msgstr "Enterprise는 예약된 계정 가져오기와 접근 권한 제거, 멀티사이트 회원 규칙, CSV 내보내기가 포함된 감사 기록을 추가합니다."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Enterprise 받기는 새 라이선스의 결제 페이지를 엽니다. Pro 구독을 변경하거나 취소하지 않습니다. 해당 구독은 "
-"PaidCommunities에서 별도로 관리하세요. 구매 후 이 키를 비활성화하고 Enterprise ZIP을 설치한 다음 새 키를 "
-"활성화하세요."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1434,3 +1406,19 @@ msgstr "제출된 설정을 확인하십시오. 변경 사항이 저장되지 �
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "%s를 확인하십시오. 변경 사항이 저장되지 않았습니다."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr "영수증에서 유료 ZIP 파일을 설치하세요. 라이선스 탭에서 키를 활성화하거나 라이선스 확인을 선택하세요. LDAP 설정은 유지됩니다."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Enterprise 받기는 새 라이선스의 결제 페이지를 엽니다. Pro 구독을 변경하거나 취소하지 않습니다. 해당 구독은 "
+"PaidCommunities에서 별도로 관리하세요. 구매 후 이 키를 비활성화하고 새 키를 활성화하세요."

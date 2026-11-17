@@ -1364,25 +1364,6 @@ msgstr ""
 "ou de uma tarefa do sistema. O login único exige autenticação do servidor "
 "web. As regras multisite exigem ativação na rede."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"A licença salva precisa de uma verificação do plano. Instale o "
-"Pro/Enterprise e selecione Verificar licença na aba Licença. Use o ZIP do "
-"seu plano."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Após a compra, substitua o Free pelo arquivo ZIP do Pro/Enterprise no "
-"recibo. Depois ative a licença na aba Licença do Pro/Enterprise. As "
-"configurações LDAP são mantidas. Use o ZIP do seu plano."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1455,18 +1436,6 @@ msgstr ""
 "Enterprise adiciona importação agendada de contas e remoção de acesso, "
 "regras de associação em multisite e histórico de auditoria com exportação "
 "CSV."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Obter Enterprise abre a finalização da compra de uma nova licença. Isso não "
-"altera nem cancela a assinatura Pro. Gerencie essa assinatura separadamente "
-"pelo PaidCommunities. Após a compra, desative esta chave, instale o ZIP do "
-"Enterprise e ative a nova chave."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1595,3 +1564,23 @@ msgstr "Verifique as configurações enviadas. Nenhuma alteração foi salva."
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Verifique %s. Nenhuma alteração foi salva."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Instale o ZIP da versão paga pelo recibo. Na aba Licença, ative sua chave "
+"ou selecione Verificar licença. Suas configurações de LDAP são mantidas."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Obter Enterprise abre a finalização da compra de uma nova licença. Isso não "
+"altera nem cancela a assinatura Pro. Gerencie essa assinatura separadamente "
+"pelo PaidCommunities. Após a compra, desative esta chave e ative a nova "
+"chave."

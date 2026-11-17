@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-05T20:49:24+00:00\n"
+"POT-Creation-Date: 2026-11-17T21:07:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: simple-ldap-login\n"
@@ -352,9 +352,9 @@ msgstr ""
 msgid "You do not have permission to export these records."
 msgstr ""
 
-#: pro/src/PaidCommunities_Config.php:146
+#: pro/src/PaidCommunities_Config.php:145
 #: src/Admin.php:90
-#: src/Commerce.php:246
+#: src/Commerce.php:243
 msgid "You do not have permission to change these settings."
 msgstr ""
 
@@ -387,7 +387,7 @@ msgid "Plugin files are missing. Reinstall Simple LDAP Login from the release ZI
 msgstr ""
 
 #: src/Admin.php:97
-#: src/Commerce.php:251
+#: src/Commerce.php:248
 msgid "The settings scope has changed. Open the settings page and try again."
 msgstr ""
 
@@ -949,7 +949,7 @@ msgid "Use your WordPress password for this recovery account."
 msgstr ""
 
 #: src/Commerce.php:58
-#: src/Commerce.php:196
+#: src/Commerce.php:193
 msgid "License"
 msgstr ""
 
@@ -1058,7 +1058,7 @@ msgid "Buy Pro"
 msgstr ""
 
 #: src/Commerce.php:176
-#: src/Commerce.php:209
+#: src/Commerce.php:206
 msgid "Get Enterprise"
 msgstr ""
 
@@ -1070,113 +1070,109 @@ msgstr ""
 msgid "Scheduled tasks use WordPress cron and need site traffic or a system task. Single sign-on requires web server authentication. Multisite rules require network activation."
 msgstr ""
 
+#: src/Commerce.php:181
+msgid "Install the paid ZIP from your receipt. On the License tab, activate your key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+
 #: src/Commerce.php:182
-msgid "Your saved license needs a plan check. Install the ZIP for your plan. Then select Check license on the License tab."
-msgstr ""
-
-#: src/Commerce.php:184
-msgid "After purchase, install the Pro or Enterprise ZIP from your receipt. Use the ZIP for your plan. Then activate your key on the License tab. Your LDAP settings stay in place."
-msgstr ""
-
-#: src/Commerce.php:185
 msgid "PaidCommunities handles checkout. It receives your IP address, browser details, and the information you enter at checkout. LDAP credentials and user records are not sent."
 msgstr ""
 
-#: src/Commerce.php:193
+#: src/Commerce.php:190
 msgid "License status updated."
 msgstr ""
 
-#: src/Commerce.php:193
-#: src/Commerce.php:314
-#: src/License.php:194
+#: src/Commerce.php:190
+#: src/Commerce.php:311
+#: src/License.php:162
 msgid "Could not verify the license. Check your key and connection, then try again."
 msgstr ""
 
-#: src/Commerce.php:196
+#: src/Commerce.php:193
 msgid "Enter the license key from your purchase receipt."
 msgstr ""
 
-#: src/Commerce.php:198
+#: src/Commerce.php:195
 msgid "Plan not verified"
 msgstr ""
 
-#: src/Commerce.php:199
+#: src/Commerce.php:196
 msgid "Expired"
 msgstr ""
 
-#: src/Commerce.php:200
+#: src/Commerce.php:197
 msgid "Inactive"
 msgstr ""
 
-#: src/Commerce.php:203
+#: src/Commerce.php:200
 msgid "License status"
 msgstr ""
 
-#: src/Commerce.php:203
+#: src/Commerce.php:200
 msgid "Active"
 msgstr ""
 
-#: src/Commerce.php:203
+#: src/Commerce.php:200
 msgid "Not activated"
 msgstr ""
 
-#: src/Commerce.php:205
+#: src/Commerce.php:202
 msgid "Current plan"
 msgstr ""
 
-#: src/Commerce.php:205
+#: src/Commerce.php:202
 msgid "Enterprise"
 msgstr ""
 
-#: src/Commerce.php:205
+#: src/Commerce.php:202
 msgid "Pro"
 msgstr ""
 
-#: src/Commerce.php:207
+#: src/Commerce.php:204
 msgid "Enterprise adds scheduled account import and access removal, multisite membership rules, and audit history with CSV export."
 msgstr ""
 
-#: src/Commerce.php:208
-msgid "Get Enterprise opens checkout for a new license. It does not change or cancel your Pro subscription. Manage that subscription separately through PaidCommunities. After purchase, deactivate this key, install the Enterprise ZIP, and activate the new key."
+#: src/Commerce.php:205
+msgid "Get Enterprise opens checkout for a new license. It does not change or cancel your Pro subscription. Manage that subscription separately through PaidCommunities. After purchase, deactivate this key and activate the new key."
 msgstr ""
 
-#: src/Commerce.php:226
+#: src/Commerce.php:223
 msgid "Check license"
 msgstr ""
 
-#: src/Commerce.php:233
+#: src/Commerce.php:230
 msgid "PaidCommunities handles licenses. Activation sends your license key, site domain, plugin version, and server IP address. License checks send site details. LDAP credentials and user records are not sent."
 msgstr ""
 
-#: src/Commerce.php:255
+#: src/Commerce.php:252
 msgid "Select a license action."
 msgstr ""
 
-#: src/Commerce.php:307
+#: src/Commerce.php:304
 msgid "License key"
 msgstr ""
 
-#: src/Commerce.php:308
+#: src/Commerce.php:305
 msgid "Activate license"
 msgstr ""
 
-#: src/Commerce.php:309
+#: src/Commerce.php:306
 msgid "Deactivate license"
 msgstr ""
 
-#: src/Commerce.php:310
+#: src/Commerce.php:307
 msgid "Activating license…"
 msgstr ""
 
-#: src/Commerce.php:311
+#: src/Commerce.php:308
 msgid "Deactivating license…"
 msgstr ""
 
-#: src/Commerce.php:312
+#: src/Commerce.php:309
 msgid "License error"
 msgstr ""
 
-#: src/Commerce.php:313
+#: src/Commerce.php:310
 msgid "License updated"
 msgstr ""
 

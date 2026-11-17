@@ -22,7 +22,7 @@ $check     = static function ( bool $passed, string $label ) use ( &$checks ): v
 
 $check( in_array( $edition, array( 'free', 'pro', 'enterprise' ), true ), 'The test edition is Free, Pro, or Enterprise.' );
 $check( in_array( $directory, array( 'ol', 'ad' ), true ), 'The test directory is OpenLDAP or Samba AD.' );
-$check( defined( 'SLL_EDITION' ) && SLL_EDITION === $edition, 'The installed ZIP has the expected edition.' );
+$check( defined( 'SLL_EDITION' ) && SLL_EDITION === ( 'free' === $edition ? 'free' : 'pro' ), 'The installed ZIP has the expected edition.' );
 $check( extension_loaded( 'ldap' ), 'The PHP LDAP extension is loaded.' );
 $check( class_exists( 'SimpleLdapLogin\\Pro\\Server_Sso' ) === ( 'free' !== $edition ), 'Only paid ZIPs contain server SSO.' );
 $check( ! method_exists( Ldap_Client::class, 'authenticate_sso' ), 'The shared LDAP client has no SSO implementation.' );

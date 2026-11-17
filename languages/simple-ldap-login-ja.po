@@ -1237,23 +1237,6 @@ msgstr ""
 "を使用し、サイトへのアクセスまたはシステムタスクが必要です。シングルサインオンにはウェブサーバーの認証が必要です。マルチサイトのルールにはネットワークで"
 "の有効化が必要です。"
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"保存済みのライセンスはプランの確認が必要です。Pro/Enterprise "
-"をインストールし、「ライセンス」タブで「ライセンスを確認」を選択してください。 ご利用のプランの ZIP を使用してください。"
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"購入後、Free を領収書の Pro/Enterprise ZIP に置き換えてください。次に Pro/Enterprise "
-"の「ライセンス」タブでライセンスを有効にします。LDAP 設定は保持されます。 ご利用のプランの ZIP を使用してください。"
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1322,17 +1305,6 @@ msgid ""
 msgstr ""
 "Enterprise は、アカウントの定期インポートとアクセス権の定期削除、マルチサイトのメンバーシップルール、CSV "
 "エクスポート付きの監査履歴を追加します。"
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"「Enterprise を入手」は新しいライセンスの購入手続きを開きます。Pro "
-"のサブスクリプションは変更も解約もされません。そのサブスクリプションは PaidCommunities "
-"で別途管理してください。購入後、このキーを無効にし、Enterprise ZIP をインストールして新しいキーを有効にしてください。"
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1446,3 +1418,22 @@ msgstr "送信された設定を確認してください。変更は保存され
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "%sを確認してください。変更は保存されませんでした。"
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"領収書から有料版の ZIP をインストールしてください。「ライセンス」タブでキーを有効にするか、「ライセンスを確認」を選択してください。LDAP "
+"設定は保持されます。"
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"「Enterprise を入手」は新しいライセンスの購入手続きを開きます。Pro "
+"のサブスクリプションは変更も解約もされません。そのサブスクリプションは PaidCommunities "
+"で別途管理してください。購入後、このキーを無効にし、新しいキーを有効にしてください。"

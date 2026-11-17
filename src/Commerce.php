@@ -178,10 +178,7 @@ final class Commerce {
 				<?php endforeach; ?>
 				<p class="description"><?php esc_html_e( 'Scheduled tasks use WordPress cron and need site traffic or a system task. Single sign-on requires web server authentication. Multisite rules require network activation.', 'simple-ldap-login' ); ?></p>
 			</section>
-			<?php if ( $unverified_plan ) : ?>
-				<p><?php esc_html_e( 'Your saved license needs a plan check. Install the ZIP for your plan. Then select Check license on the License tab.', 'simple-ldap-login' ); ?></p>
-			<?php endif; ?>
-			<p><?php esc_html_e( 'After purchase, install the Pro or Enterprise ZIP from your receipt. Use the ZIP for your plan. Then activate your key on the License tab. Your LDAP settings stay in place.', 'simple-ldap-login' ); ?></p>
+			<p><?php esc_html_e( 'Install the paid ZIP from your receipt. On the License tab, activate your key or select Check license. Your LDAP settings stay in place.', 'simple-ldap-login' ); ?></p>
 			<p class="sll-commerce-disclaimer"><?php esc_html_e( 'PaidCommunities handles checkout. It receives your IP address, browser details, and the information you enter at checkout. LDAP credentials and user records are not sent.', 'simple-ldap-login' ); ?></p>
 			<?php
 			return;
@@ -205,7 +202,7 @@ final class Commerce {
 			<p><strong><?php esc_html_e( 'Current plan', 'simple-ldap-login' ); ?>:</strong> <?php echo $license->is_enterprise() ? esc_html__( 'Enterprise', 'simple-ldap-login' ) : esc_html__( 'Pro', 'simple-ldap-login' ); ?></p>
 			<?php if ( ! $license->is_enterprise() ) : ?>
 				<p><?php esc_html_e( 'Enterprise adds scheduled account import and access removal, multisite membership rules, and audit history with CSV export.', 'simple-ldap-login' ); ?></p>
-				<p><?php esc_html_e( 'Get Enterprise opens checkout for a new license. It does not change or cancel your Pro subscription. Manage that subscription separately through PaidCommunities. After purchase, deactivate this key, install the Enterprise ZIP, and activate the new key.', 'simple-ldap-login' ); ?></p>
+				<p><?php esc_html_e( 'Get Enterprise opens checkout for a new license. It does not change or cancel your Pro subscription. Manage that subscription separately through PaidCommunities. After purchase, deactivate this key and activate the new key.', 'simple-ldap-login' ); ?></p>
 				<p><a class="button button-primary" href="<?php echo esc_url( self::checkout_url( 'enterprise' ) ); ?>" rel="noreferrer"><?php esc_html_e( 'Get Enterprise', 'simple-ldap-login' ); ?></a></p>
 			<?php endif; ?>
 		<?php endif; ?>
@@ -325,6 +322,6 @@ final class Commerce {
 	 * @return string Hosted checkout URL.
 	 */
 	public static function checkout_url( string $plan = 'pro' ): string {
-		return 'https://checkout.paidcommunities.com/checkout/' . ( 'enterprise' === $plan ? License::ENTERPRISE_PRODUCT : License::PRODUCT ) . '?plan=' . ( 'enterprise' === $plan ? License::ENTERPRISE_PLAN : License::PRO_PLAN );
+		return 'https://checkout.paidcommunities.com/checkout/' . ( 'enterprise' === $plan ? License::ENTERPRISE_PRODUCT : License::PRO_PRODUCT ) . '?plan=' . ( 'enterprise' === $plan ? License::ENTERPRISE_PLAN : License::PRO_PLAN );
 	}
 }

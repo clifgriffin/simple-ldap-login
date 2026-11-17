@@ -6,25 +6,27 @@ use SimpleLdapLogin\Settings;
 $settings = new Settings();
 $license = new License( $settings );
 $paid = 'free' !== SLL_EDITION;
+$child_product = 'enterprise' === getenv( 'SLL_EDITION' ) ? License::ENTERPRISE_PRODUCT : License::PRO_PRODUCT;
 $mode = 'active';
 $requests = $checks = 0;
 $check = static function ( bool $passed, string $label ) use ( &$checks ): void {
 	if ( ! $passed ) { throw new RuntimeException( $label ); }
 	++$checks;
 };
-$http = static function ( $pre, array $args, string $url ) use ( &$mode, &$requests ) {
+$http = static function ( $pre, array $args, string $url ) use ( &$mode, &$requests, &$child_product ) {
 	if ( ! str_starts_with( $url, 'https://api.paidcommunities.com/wordpress/v1/' ) ) { return $pre; }
 	++$requests;
+	if ( 'DELETE' !== $args['method'] && License::PARENT_PRODUCT !== ( json_decode( $args['body'] ?? '{}', true )['product_id'] ?? '' ) ) { throw new RuntimeException( 'The SDK must request the parent product.' ); }
 	if ( 'timeout' === $mode ) { return new WP_Error( 'http_request_failed', 'Test timeout.' ); }
 	$code = 200;
 	if ( str_ends_with( $url, '/domains' ) ) {
-		$body = array( 'id' => 'dom_dockertest', 'domain' => wp_parse_url( home_url(), PHP_URL_HOST ), 'secret' => 'docker-license-secret', 'created_at' => gmdate( 'c' ) );
+		$body = array( 'id' => 'dom_dockertest', 'domain' => wp_parse_url( home_url(), PHP_URL_HOST ), 'secret' => 'docker-license-secret', 'created_at' => gmdate( 'c' ), 'product_ids' => array( $child_product ) );
 	} elseif ( 'DELETE' === $args['method'] ) {
 		$body = array(); $code = 204;
 	} else {
 		if ( 'Bearer docker-license-secret' !== ( $args['headers']['Authorization'] ?? '' ) ) { throw new RuntimeException( 'The native SDK did not send its activation secret.' ); }
 		$request = json_decode( $args['body'] ?? '{}', true );
-		$body = array( 'slug' => $request['product_id'] ?? '', 'version' => SLL_VERSION, 'new_version' => SLL_VERSION, 'package' => '', 'last_check' => gmdate( 'c' ), 'code' => 'no_release', 'license' => array( 'status' => $mode, 'limit' => 1 ) );
+		$body = array( 'slug' => $request['product_id'] ?? '', 'version' => SLL_VERSION, 'new_version' => SLL_VERSION, 'package' => '', 'last_check' => gmdate( 'c' ), 'code' => 'no_release', 'license' => array( 'status' => $mode, 'limit' => 1, 'product_ids' => array( $child_product ) ) );
 	}
 	$response = array( 'headers' => array(), 'response' => array( 'code' => $code, 'message' => 'OK' ), 'body' => wp_json_encode( $body ), 'cookies' => array() );
 	// pre_http_request skips the transport response hook. Apply it to this fixture.
@@ -55,10 +57,11 @@ try {
 		$license->setSecret( 'docker-license-secret' );
 		$license->setLicenseKey( '********test' );
 		$license->setStatus( License::ACTIVE );
+		$license->setProductIds( array( $child_product ) );
 		$license->save();
 		$check( $license->is_active() && 0 === $requests, 'Free can display a retained SDK license without contacting the service.' );
 	}
-	$check( ! wp_next_scheduled( License::CHECK ), 'The plugin does not add its own license schedule.' );
+	$check( ! wp_next_scheduled( 'sll_pro_license_check' ), 'The plugin does not add its own license schedule.' );
 	if ( 'setup' === ( $args[0] ?? '' ) ) { echo "Docker test SDK license is ready.\n"; return; }
 	$user = get_user_by( 'login', 'alice' );
 	$before = $settings->all();
@@ -87,7 +90,13 @@ try {
 		$check( true === $license->refresh() && $license->is_active(), 'The SDK restores a verified renewal.' );
 		$mode = 'timeout';
 		$check( is_wp_error( $license->refresh() ) && $license->is_active(), 'SDK request failure keeps the last active status.' );
-		$mode = 'active'; $license->refresh();
+		$mode = 'active';
+		$child_product = License::ENTERPRISE_PRODUCT;
+		$check( true === $license->refresh() && $license->is_enterprise(), 'Either paid package can enable the Enterprise child product.' );
+		$child_product = License::PRO_PRODUCT;
+		$check( true === $license->refresh() && $license->is_active() && ! $license->is_enterprise(), 'A Pro child removes Enterprise access in either package.' );
+		$child_product = 'enterprise' === getenv( 'SLL_EDITION' ) ? License::ENTERPRISE_PRODUCT : License::PRO_PRODUCT;
+		$license->refresh();
 	}
 	$check( $before === $settings->all(), 'SDK license checks do not change LDAP settings.' );
 	echo 'Native SDK WordPress checks passed: ' . $checks . ".\n";

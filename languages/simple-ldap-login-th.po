@@ -1338,24 +1338,6 @@ msgstr ""
 "การเข้าสู่ระบบครั้งเดียวต้องมีการยืนยันตัวตนของเว็บเซิร์ฟเวอร์ "
 "กฎแบบหลายไซต์ต้องเปิดใช้งานทั้งเครือข่าย"
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"ใบอนุญาตที่บันทึกไว้ต้องตรวจสอบแผน ติดตั้ง Pro/Enterprise "
-"แล้วเลือกตรวจสอบใบอนุญาตในแท็บใบอนุญาต ใช้ไฟล์ ZIP สำหรับแผนของคุณ"
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"หลังซื้อ ให้แทนที่ Free ด้วยไฟล์ Pro/Enterprise ZIP จากใบเสร็จ "
-"แล้วเปิดใช้งานใบอนุญาตในแท็บใบอนุญาตของ Pro/Enterprise การตั้งค่า LDAP "
-"ของคุณจะยังคงอยู่ ใช้ไฟล์ ZIP สำหรับแผนของคุณ"
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1427,18 +1409,6 @@ msgid ""
 msgstr ""
 "Enterprise เพิ่มการนำเข้าบัญชีและการลบสิทธิ์เข้าถึงตามกำหนดเวลา "
 "กฎสมาชิกแบบหลายไซต์ และประวัติการตรวจสอบที่ส่งออกเป็น CSV ได้"
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"รับ Enterprise จะเปิดหน้าชำระเงินสำหรับใบอนุญาตใหม่ "
-"โดยจะไม่เปลี่ยนหรือยกเลิกการสมัคร Pro ของคุณ "
-"จัดการการสมัครนั้นแยกต่างหากผ่าน PaidCommunities หลังซื้อ "
-"ให้ปิดใช้งานคีย์นี้ ติดตั้งไฟล์ Enterprise ZIP แล้วเปิดใช้งานคีย์ใหม่"
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1562,3 +1532,23 @@ msgstr "ตรวจสอบการตั้งค่าที่ส่งม
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "ตรวจสอบ %s ไม่มีการเปลี่ยนแปลงที่บันทึกไว้."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"ติดตั้งไฟล์ ZIP รุ่นที่ชำระเงินจากใบเสร็จของคุณ ในแท็บใบอนุญาต "
+"ให้เปิดใช้งานคีย์หรือเลือกตรวจสอบใบอนุญาต การตั้งค่า LDAP ของคุณจะยังคงอยู่"
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"รับ Enterprise จะเปิดหน้าชำระเงินสำหรับใบอนุญาตใหม่ "
+"โดยจะไม่เปลี่ยนหรือยกเลิกการสมัคร Pro ของคุณ "
+"จัดการการสมัครนั้นแยกต่างหากผ่าน PaidCommunities หลังซื้อ "
+"ให้ปิดใช้งานคีย์นี้ แล้วเปิดใช้งานคีย์ใหม่"

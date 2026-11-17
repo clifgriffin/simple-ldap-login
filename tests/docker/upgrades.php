@@ -12,7 +12,7 @@ if ( ! defined( 'FS_METHOD' ) ) {
 }
 $plugin = 'simple-ldap-login/Simple-LDAP-Login.php';
 $phase  = $args[0] ?? '';
-$full = 'enterprise' === getenv( 'SLL_EDITION' ) ? 'enterprise' : 'pro';
+$full = 'pro';
 $checks = 0;
 $check  = static function ( bool $passed, string $label ) use ( &$checks ): void {
 	if ( ! $passed ) {
@@ -22,7 +22,7 @@ $check  = static function ( bool $passed, string $label ) use ( &$checks ): void
 	echo 'PASS: ' . $label . "\n";
 };
 $package = static function ( string $edition ): string {
-	if ( ! in_array( $edition, array( 'free', 'pro', 'enterprise' ), true ) ) {
+	if ( ! in_array( $edition, array( 'free', 'pro' ), true ) ) {
 		throw new RuntimeException( 'Unknown test edition.' );
 	}
 	return '/packages/simple-ldap-login' . ( 'free' === $edition ? '' : '-' . $edition ) . '.zip';
@@ -64,7 +64,7 @@ $on_disk = static function ( string $edition ): bool {
 };
 
 if ( 'prepare' === $phase ) {
-	$check( defined( 'SLL_EDITION' ) && in_array( SLL_EDITION, array( 'free', 'pro', 'enterprise' ), true ), 'The upgrade test starts from Free, Pro, or Enterprise.' );
+	$check( defined( 'SLL_EDITION' ) && in_array( SLL_EDITION, array( 'free', 'pro' ), true ), 'The upgrade test starts from Free or Pro.' );
 	$network = ( new Settings() )->is_network();
 	$check( $active( $network ), 'The original package is active in its expected scope.' );
 	$login = 'sll-upgrade-' . strtolower( wp_generate_password( 8, false, false ) );

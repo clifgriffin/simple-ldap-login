@@ -1347,24 +1347,6 @@ msgstr ""
 "सिस्टम कार्य चाहिए। एकल साइन-ऑन के लिए वेब सर्वर प्रमाणीकरण चाहिए। "
 "मल्टीसाइट नियमों के लिए नेटवर्क सक्रियण चाहिए।"
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"आपके सहेजे गए लाइसेंस की योजना जाँचनी है। Pro/Enterprise स्थापित करें, फिर "
-"लाइसेंस टैब पर लाइसेंस जाँचें चुनें। अपनी योजना के लिए ZIP का उपयोग करें।"
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"खरीद के बाद Free को रसीद में दिए Pro/Enterprise ZIP से बदलें। फिर "
-"Pro/Enterprise में लाइसेंस टैब पर अपना लाइसेंस सक्रिय करें। आपकी LDAP "
-"सेटिंग्स बनी रहती हैं। अपनी योजना के लिए ZIP का उपयोग करें।"
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1436,18 +1418,6 @@ msgid ""
 msgstr ""
 "Enterprise में तय समय पर खाता आयात और पहुँच हटाना, मल्टीसाइट सदस्यता नियम "
 "और CSV निर्यात सहित ऑडिट इतिहास मिलते हैं।"
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Enterprise लें से नए लाइसेंस का भुगतान पृष्ठ खुलता है। इससे आपकी Pro "
-"सदस्यता बदलती या रद्द नहीं होती। PaidCommunities से उस सदस्यता को अलग से "
-"प्रबंधित करें। खरीद के बाद इस कुंजी को निष्क्रिय करें, Enterprise ZIP "
-"स्थापित करें और नई कुंजी सक्रिय करें।"
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1569,3 +1539,23 @@ msgstr "जमा की गई सेटिंग्स की जांच क
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "%s की जांच करें। कोई परिवर्तन सहेजे नहीं गए।"
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"अपनी रसीद से सशुल्क ZIP स्थापित करें। लाइसेंस टैब पर अपनी कुंजी सक्रिय करें "
+"या लाइसेंस जाँचें चुनें। आपकी LDAP सेटिंग्स बनी रहेंगी।"
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Enterprise लें से नए लाइसेंस का भुगतान पृष्ठ खुलता है। इससे आपकी Pro "
+"सदस्यता बदलती या रद्द नहीं होती। PaidCommunities से उस सदस्यता को अलग से "
+"प्रबंधित करें। खरीद के बाद इस कुंजी को निष्क्रिय करें और नई कुंजी सक्रिय "
+"करें।"

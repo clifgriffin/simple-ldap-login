@@ -1360,26 +1360,6 @@ msgstr ""
 "systeemtaak. Eenmalige aanmelding vereist webserverauthenticatie. "
 "Multisite-regels vereisen netwerkactivatie."
 
-#: src/Commerce.php:179
-msgid ""
-"Your saved license needs a plan check. Install the ZIP for your plan. Then "
-"select Check license on the License tab."
-msgstr ""
-"Voor uw opgeslagen licentie moet het abonnement worden gecontroleerd. "
-"Installeer Pro/Enterprise en selecteer daarna Licentie controleren op het "
-"tabblad Licentie. Gebruik het ZIP-bestand voor uw abonnement."
-
-#: src/Commerce.php:181
-msgid ""
-"After purchase, install the Pro or Enterprise ZIP from your receipt. Use "
-"the ZIP for your plan. Then activate your key on the License tab. Your LDAP "
-"settings stay in place."
-msgstr ""
-"Vervang Free na aankoop door het Pro/Enterprise ZIP-bestand van uw "
-"ontvangstbewijs. Activeer daarna uw licentie op het tabblad Licentie in "
-"Pro/Enterprise. Uw LDAP-instellingen blijven behouden. Gebruik het "
-"ZIP-bestand voor uw abonnement."
-
 #: src/Commerce.php:177
 msgid ""
 "PaidCommunities handles checkout. It receives your IP address, browser "
@@ -1451,18 +1431,6 @@ msgid ""
 msgstr ""
 "Enterprise voegt geplande accountimport en intrekking van toegang, regels "
 "voor multisite-lidmaatschap en auditgeschiedenis met CSV-export toe."
-
-#: src/Commerce.php:205
-msgid ""
-"Get Enterprise opens checkout for a new license. It does not change or "
-"cancel your Pro subscription. Manage that subscription separately through "
-"PaidCommunities. After purchase, deactivate this key, install the "
-"Enterprise ZIP, and activate the new key."
-msgstr ""
-"Enterprise verkrijgen opent de betaalpagina voor een nieuwe licentie. Dit "
-"wijzigt of annuleert uw Pro-abonnement niet. Beheer dat abonnement "
-"afzonderlijk via PaidCommunities. Deactiveer na aankoop deze sleutel, "
-"installeer het Enterprise ZIP-bestand en activeer de nieuwe sleutel."
 
 #: pro/src/Admin.php:113
 msgid "Check license"
@@ -1589,3 +1557,24 @@ msgstr "Controleer de ingediende instellingen. Geen wijzigingen zijn opgeslagen.
 #, php-format
 msgid "Check %s. No changes were saved."
 msgstr "Controleer %s. Geen wijzigingen zijn opgeslagen."
+
+#: src/Commerce.php:181
+msgid ""
+"Install the paid ZIP from your receipt. On the License tab, activate your "
+"key or select Check license. Your LDAP settings stay in place."
+msgstr ""
+"Installeer het ZIP-bestand van de betaalde versie via uw aankoopbewijs. "
+"Activeer uw sleutel op het tabblad Licentie of selecteer Licentie "
+"controleren. Uw LDAP-instellingen blijven behouden."
+
+#: src/Commerce.php:205
+msgid ""
+"Get Enterprise opens checkout for a new license. It does not change or "
+"cancel your Pro subscription. Manage that subscription separately through "
+"PaidCommunities. After purchase, deactivate this key and activate the new "
+"key."
+msgstr ""
+"Enterprise verkrijgen opent de betaalpagina voor een nieuwe licentie. Dit "
+"wijzigt of annuleert uw Pro-abonnement niet. Beheer dat abonnement "
+"afzonderlijk via PaidCommunities. Deactiveer na aankoop deze sleutel en "
+"activeer de nieuwe sleutel."

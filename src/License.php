@@ -15,8 +15,10 @@ use WP_Error;
 /** Keep feature access on the SDK's saved license status. */
 final class License extends Sdk_License {
 
+	/** PaidCommunities parent product for activation and releases. */
+	public const PARENT_PRODUCT = 'prd_9TSP2lBG2KzRAHhQ';
 	/** PaidCommunities Pro product ID. */
-	public const PRODUCT = 'prd_9QyrKxQpvZGrcCW8';
+	public const PRO_PRODUCT = 'prd_9QyrKxQpvZGrcCW8';
 	/** PaidCommunities Enterprise product ID. */
 	public const ENTERPRISE_PRODUCT = 'prd_9R92jB1prxMfJR36';
 	/** Annual Pro billing plan. */
@@ -25,8 +27,6 @@ final class License extends Sdk_License {
 	public const ENTERPRISE_PLAN = 'plan_9R937DcDDy4wMH4x';
 	/** Keep the existing option and settings scope. */
 	public const OPTION = 'sll_pro_license';
-	/** Remove the old custom task; the SDK uses WordPress update checks. */
-	public const CHECK = 'sll_pro_license_check';
 
 	/**
 	 * Settings scope.
@@ -46,43 +46,21 @@ final class License extends Sdk_License {
 		$this->read();
 	}
 
-	/** Remove a custom license task left by an earlier development build. */
-	public function register(): void {
-		if ( wp_next_scheduled( self::CHECK ) ) {
-			self::stop_checks( $this->settings->is_network() );
-		}
-	}
-
-	/**
-	 * Clear only the old plugin task. WordPress owns its update schedule.
-	 *
-	 * @param bool $network Whether the plugin is network activated.
-	 */
-	public static function stop_checks( bool $network = false ): void {
-		if ( $network && is_multisite() ) {
-			switch_to_blog( get_main_site_id() );
-		}
-		wp_clear_scheduled_hook( self::CHECK );
-		if ( $network && is_multisite() ) {
-			restore_current_blog();
-		}
-	}
-
 	/** Use the SDK status without a remote check during login. */
 	public function is_active(): bool {
 		$this->read();
 		return $this->isActive();
 	}
 
-	/** Return the installed edition only when its SDK license is active. */
+	/** Return the purchased plan only when its SDK license is active. */
 	public function plan(): string {
 		if ( ! $this->is_active() ) {
 			return '';
 		}
-		return self::ENTERPRISE_PRODUCT === $this->product() ? 'enterprise' : 'pro';
+		return $this->hasProductId( self::ENTERPRISE_PRODUCT ) ? 'enterprise' : 'pro';
 	}
 
-	/** Require the Enterprise build and an active SDK license. */
+	/** Require an active license for the Enterprise child product. */
 	public function is_enterprise(): bool {
 		return 'enterprise' === $this->plan();
 	}
@@ -99,14 +77,16 @@ final class License extends Sdk_License {
 		$product = $data['product_id'] ?? '';
 		$id      = $data['domain_id'] ?? '';
 		$stored  = $data['secret'] ?? '';
-		$valid   = is_string( $id ) && preg_match( '/^dom_[a-zA-Z0-9]+$/D', $id ) && is_string( $stored ) && ( $data['site_url'] ?? '' ) === $this->site_url() && ( '' === $product || $product === $this->product() );
+		$valid   = is_string( $id ) && preg_match( '/^dom_[a-zA-Z0-9]+$/D', $id ) && is_string( $stored ) && ( $data['site_url'] ?? '' ) === $this->site_url() && self::PARENT_PRODUCT === $product;
 		$secret  = $valid ? Secrets::decrypt( $stored ) : '';
 		$valid   = $valid && is_string( $secret ) && '' !== $secret;
 		$this->setSecret( $valid ? $secret : '' );
 		$this->setDomainId( $valid ? $data['domain_id'] : '' );
 		$this->setDomain( $valid ? wp_parse_url( $this->site_url(), PHP_URL_HOST ) : '' );
 		$this->setLicenseKey( $valid ? ( $data['license_key'] ?? '••••••••' ) : '' );
-		$this->setStatus( $valid && $product === $this->product() ? ( $data['status'] ?? self::INACTIVE ) : self::INACTIVE );
+		$products = $data['product_ids'] ?? array();
+		$this->setProductIds( $valid ? $products : array() );
+		$this->setStatus( $valid && ( $this->hasProductId( self::PRO_PRODUCT ) || $this->hasProductId( self::ENTERPRISE_PRODUCT ) ) ? ( $data['status'] ?? self::INACTIVE ) : self::INACTIVE );
 		$this->setCreatedAt( $data['created_at'] ?? '' );
 		$this->setLastCheck( $data['checked_at'] ?? '' );
 	}
@@ -130,7 +110,8 @@ final class License extends Sdk_License {
 			'domain_id'   => $id,
 			'secret'      => $encrypted,
 			'status'      => $this->getStatus(),
-			'product_id'  => $this->product(),
+			'product_id'  => self::PARENT_PRODUCT,
+			'product_ids' => $this->getProductIds(),
 			'site_url'    => $this->site_url(),
 			'license_key' => $this->getLicenseKey(),
 			'created_at'  => $this->getCreatedAt(),
@@ -147,7 +128,6 @@ final class License extends Sdk_License {
 	/** Retain the SDK's deletion behavior in the correct settings scope. */
 	public function delete() {
 		$this->settings->is_network() ? delete_site_option( self::OPTION ) : delete_option( self::OPTION );
-		self::stop_checks( $this->settings->is_network() );
 		$this->read();
 	}
 
@@ -163,25 +143,13 @@ final class License extends Sdk_License {
 		}
 		try {
 			$cache = new Cache();
-			$cache->delete( $cache->generateKey( 'update_plugins', $config->getProductId(), SLL_VERSION ) );
+			$cache->delete( $cache->generateKey( 'update_plugins', $config->getProductId(), SLL_VERSION, (string) $this->getSecret() ) );
 			$result = $config->getUpdateController()->checkPluginUpdates( false, array( 'Version' => SLL_VERSION ), $config->getPluginBasename() );
 			$this->read();
-			return is_array( $result ) && ( $result['slug'] ?? '' ) === $this->product() ? true : $this->error();
+			return is_array( $result ) && ( $result['slug'] ?? '' ) === self::PARENT_PRODUCT ? true : $this->error();
 		} catch ( \Throwable $error ) {
 			return $this->error();
 		}
-	}
-
-	/** Return the one product assigned to this build. */
-	public function product(): string {
-		if ( defined( 'SLL_EDITION' ) && 'enterprise' === SLL_EDITION ) {
-			return self::ENTERPRISE_PRODUCT;
-		}
-		if ( defined( 'SLL_EDITION' ) && 'pro' === SLL_EDITION ) {
-			return self::PRODUCT;
-		}
-		// Free displays retained purchase information but includes no paid features.
-		return self::ENTERPRISE_PRODUCT === ( $this->data()['product_id'] ?? '' ) ? self::ENTERPRISE_PRODUCT : self::PRODUCT;
 	}
 
 	/** Bind the local record to the configured site address. */

@@ -56,7 +56,6 @@
 		"env:down": "SLL_TEST_PAID=1 sh tests/docker/run.sh down",
 		"build:free": "node scripts/package.cjs free",
 		"build:pro": "node scripts/package.cjs pro",
-		"build:enterprise": "node scripts/package.cjs enterprise",
 		"plugin-zip": "npm run build:free",
 		"make:pot": "wp i18n make-pot . languages/simple-ldap-login.pot --exclude=\".*,node_modules,vendor,tests,tools,scripts,demo,dist,languages\" --domain=\"simple-ldap-login\" --slug=\"simple-ldap-login\"",
 		"make:po": "node scripts/i18n.cjs sync",
@@ -67,7 +66,7 @@
 		"test:i18n": "node scripts/i18n.cjs check",
 		"i18n:build": "npm run make:pot && npm run make:po && npm run make:mo && npm run make:php",
 		"test:packages:paid": "node tests/package.cjs --paid",
-		"build:all": "npm run build:free && npm run build:pro && npm run build:enterprise",
+		"build:all": "npm run build:free && npm run build:pro",
 		"test:docker:paid": "npm run build:all && SLL_TEST_PAID=1 sh tests/docker/run.sh test",
 		"test:release:paid": "composer check:paid && npm run lint && npm run test:admin && npm run test:i18n && npm run test:packages:paid && SLL_TEST_PAID=1 sh tests/docker/matrix.sh",
 		"env:up:paid": "npm run build:all && SLL_TEST_PAID=1 sh tests/docker/run.sh up"

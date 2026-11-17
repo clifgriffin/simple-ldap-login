@@ -2,11 +2,11 @@
 set -eu
 cd "$(dirname "$0")/../.."
 
-editions=free
+packages=free
 configurations=12
-if [ "${SLL_TEST_PAID:-0}" = 1 ]; then editions="free pro enterprise"; configurations=36; fi
-for edition in $editions; do
-    npm run "build:$edition"
+if [ "${SLL_TEST_PAID:-0}" = 1 ]; then packages="free pro"; configurations=36; fi
+for package in $packages; do
+    npm run "build:$package"
 done
 for target in minimum current; do
     if [ "$target" = minimum ]; then

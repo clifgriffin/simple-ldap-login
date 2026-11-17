@@ -6,7 +6,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! class_exists( SimpleLdapLogin\Plugin
 }
 
 $checks = 0;
-$files = glob( dirname( __DIR__ ) . '/languages/*.l10n.php' );
+$files = glob( WP_PLUGIN_DIR . '/simple-ldap-login/languages/*.l10n.php' );
 if ( ! $files ) {
 	throw new RuntimeException( 'Build the translation catalogs first.' );
 }

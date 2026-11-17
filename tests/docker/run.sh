@@ -74,13 +74,14 @@ configure() {
 check_edition() {
     edition=$1
     configure "$edition"
+    compose exec -T "$edition" sh -c 'cat > /tmp/sll-i18n.php' < tests/i18n-runtime.php
+    wp_exec "$edition" eval-file /tmp/sll-i18n.php
     wp_exec "$edition" eval-file /tests/migration.php
     if [ "$paid" = 1 ]; then
         wp_exec "$edition" eval-file /tests/upgrades.php prepare
         wp_exec "$edition" eval-file /tests/upgrades.php seed-v1
         wp_exec "$edition" eval-file /tests/upgrades.php verify-v1
         full=pro
-        if [ "$edition" = enterprise ]; then full=enterprise; fi
         for operation in reject-install reject-update update replace; do
             wp_exec "$edition" eval-file /tests/upgrades.php guard "$full" "$full" "$operation"
         done

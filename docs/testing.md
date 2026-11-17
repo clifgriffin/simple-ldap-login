@@ -1,6 +1,20 @@
 # Checks completed
 
-Test date: 2026-10-30.
+## Parent product update: 2026-11-17
+
+PaidCommunities SDK 0.0.5 is installed. The parent product was created in Chrome, and both child products were linked to it. The parent remains Draft. No release was published.
+
+Source tests pass on PHP 8.1.34 and PHP 8.4.23. The native SDK license tests pass 120 checks for each paid plan. They cover parent requests, returned child IDs, plan changes, missing and invalid IDs, encrypted storage, site and network scope, and nonce failure. Old license records are rejected.
+
+`composer check:paid`, `npm run lint`, `npm run test:admin`, and `npm run test:i18n` pass. All 24 locales contain 290 strings. `npm run test:packages:paid` checks both plans in the same paid ZIP and passes. `npm run build:all` builds Free and Pro. The Docker lifecycle script checks also pass.
+
+Docker Desktop is running. `SLL_TEST_PAID=1 sh tests/docker/matrix.sh` passes all 36 configurations: Free and both paid plans, OpenLDAP and Samba AD, and single-site, network, and site-only multisite activation. The tests use PHP 8.1.34 with WordPress 6.5 and PHP 8.5.12 with WordPress 7.1.4. Both paid plans use the same Pro ZIP.
+
+The run found two old test assumptions: the matrix tried to build an Enterprise ZIP, and one feature check expected a Pro key to be rejected. Both are corrected. The tests confirm that a change from Enterprise to Pro keeps Pro features active and stops Enterprise operations. Each configuration also passes 13,920 WordPress translation checks across all 24 locales in PHP and MO formats.
+
+All test containers and volumes were removed after the run. Live purchase and parent release download tests remain required before release.
+
+## Earlier checks: 2026-10-30
 
 After the license change, source checks, coding standards, assets, translations, package tests, and the full Docker matrix pass. All 24 core configurations passed with license expiry checks and the 1.x settings migration checks. See the [coverage map](test-coverage.md) and [Docker test guide](docker-tests.md).
 
