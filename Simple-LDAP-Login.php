@@ -3,7 +3,7 @@
  * Plugin Name: Simple LDAP Login
  * Plugin URI: https://github.com/clifgriffin/simple-ldap-login
  * Description: Connect WordPress accounts to Active Directory or OpenLDAP.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Clif Griffin Development Inc.
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'SLL_FILE', __FILE__ );
-define( 'SLL_VERSION', '2.0.0' );
+define( 'SLL_VERSION', '2.0.1' );
 define( 'SLL_EDITION', 'free' );
 
 if ( version_compare( PHP_VERSION, '8.1', '<' ) ) {

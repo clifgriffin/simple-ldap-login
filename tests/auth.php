@@ -106,6 +106,7 @@ function sll_auth_setup( array $changes = array(), bool $register = true ): arra
 	$sso  = SLL_TEST_PAID ? new Server_Sso( $settings, $client, $auth ) : null;
 	if ( $register ) {
 		$auth->register();
+		( new SimpleLdapLogin\Metadata( $settings ) )->register();
 		if ( SLL_TEST_PAID ) {
 			( new Metadata( $settings ) )->register();
 			$sso->register();
@@ -192,7 +193,8 @@ foreach ( array( 'DOMAIN\\admin', 'directory-admin@example.com' ) as $login ) {
 list( $settings, , $auth ) = sll_auth_setup( array( 'recovery_mode' => 'selected', 'recovery_user_ids' => array( 2 ), 'user_meta_data' => array( array( 'telephoneNumber', 'phone', 'string' ) ) ) );
 $result = $auth->authenticate_entry( 'admin', array( 'dn' => 'uid=admin,dc=example,dc=com' ), 'proof' );
 check( is_wp_error( $result ) && 'sll_local_recovery' === $result->get_error_code(), 'The shared directory account path rejects a selected recovery account.' );
-if ( SLL_TEST_PAID ) { require dirname( __DIR__ ) . '/pro/tests/recovery-metadata.php'; }
+( new SimpleLdapLogin\Metadata( $settings ) )->sync( get_user_by( 'login', 'admin' ), array( 'telephonenumber' => array( '5551234' ) ) );
+check( array() === $GLOBALS['sll_test_meta'], 'Metadata sync leaves selected local recovery accounts unchanged.' );
 
 list( , $client ) = sll_auth_setup( array( 'high_security' => false ) );
 $client->result = new WP_Error( 'sll_groups', 'The account is outside the required group.' );

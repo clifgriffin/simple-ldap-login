@@ -312,6 +312,21 @@ $result = wp_authenticate( 'alice', $password );
 remove_filter( 'wp_authenticate_user', $deny, 100 );
 $check( is_wp_error( $result ) && 'sll_test_user_check' === $result->get_error_code(), 'WordPress user checks can deny LDAP login.' );
 
+$metadata_calls = 0;
+$integration_metadata = static function ( $values ) use ( &$metadata_calls, $check, $edition ) {
+	++$metadata_calls;
+	$check( ( 'free' === $edition ? array() : array( 'phone' => '+15550100' ) ) === $values, 'The public metadata filter receives automatic mappings only in paid editions.' );
+	$values['integration'] = 'custom value';
+	return $values;
+};
+add_filter( 'sll_user_meta_data', $integration_metadata );
+try {
+	$result = wp_authenticate( 'alice', $password );
+} finally {
+	remove_filter( 'sll_user_meta_data', $integration_metadata );
+}
+$check( $result instanceof WP_User && 1 === $metadata_calls && 'custom value' === get_user_meta( $user->ID, 'integration_ldap', true ) && 'custom value' === get_user_meta( $user->ID, 'integration_wp', true ), 'Every edition applies integration metadata once and writes both legacy keys.' );
+
 if ( 'free' !== $edition ) {
 	$check( '+15550100' === get_user_meta( $user->ID, 'phone_ldap', true ) && '+15550100' === get_user_meta( $user->ID, 'phone_wp', true ), 'Pro copies custom LDAP metadata into both legacy keys.' );
 	update_user_meta( $user->ID, 'phone_wp', 'local edit' );

@@ -95,20 +95,20 @@ The WordPress.org package must include the files needed to run. Its review guida
 ## Free package and product claims
 
 - [ ] Keep basic LDAP login, TLS, recovery, group restrictions, account creation, standard profiles, network settings, and one directory server free. Require Pro or Enterprise for backup servers.
-- [ ] Exclude SSO and custom metadata feature code from reduced Free. Require an active matching license in paid builds.
-- [ ] State that backup LDAP servers, SSO, and custom user fields require Pro, including on 1.x upgrades.
+- [ ] Keep the public metadata filter and its safe writes in Free. Exclude SSO and automatic LDAP mapping code from Free. Require an active matching license for those paid features.
+- [ ] State that backup LDAP servers, SSO, and automatic LDAP field mapping require Pro, including on 1.x upgrades.
 - [ ] Exclude Pro feature code and the external self-updater from the free ZIP. An optional upgrade connection must not restrict free features or replace WordPress.org updates.
 - [ ] Keep promotion brief and within the plugin's own settings. Do not use repeated dashboard notices.
 - [ ] Document any external service and obtain the needed consent before optional data transmission.
 - [ ] Review the current directory rules again before upload. A notice about breaking changes does not replace this review.
 
-SSO and custom user fields are Pro features. Keep their code outside the WordPress.org ZIP. Review the final packages under the [Detailed Plugin Guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/).
+SSO and automatic LDAP field mapping are Pro features. Keep their code outside the WordPress.org ZIP. Review the final packages under the [Detailed Plugin Guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/).
 
 ## Upgrades from 1.x
 
 - [ ] Test direct 1.x-to-Free upgrades with LDAP password login, required groups, and administrator recovery.
-- [ ] Test direct 1.x-to-Pro upgrades with backup LDAP servers, SSO, custom user fields, stored credentials, and custom metadata suffixes.
-- [ ] Tell sites that use backup LDAP servers, SSO, or custom user fields to install the Pro ZIP for either paid plan directly. Free cannot preserve functionality whose code is absent.
+- [ ] Test direct 1.x-to-Pro upgrades with backup LDAP servers, SSO, automatic LDAP field mapping, stored credentials, and custom metadata suffixes.
+- [ ] Tell sites that use backup LDAP servers, SSO, or automatic LDAP field mapping to install the Pro ZIP for either paid plan directly. Free cannot preserve functionality whose code is absent.
 - [ ] Preserve activation, settings scope, credentials, migration backup, and user data during replacement.
 - [ ] Verify the Free settings notice for saved backup servers, SSO, or metadata configuration. Do not delete those settings.
 - [ ] Verify that the Pro update guard rejects incomplete packages and restores the original activation scope.
@@ -123,7 +123,7 @@ SSO and custom user fields are Pro features. Keep their code outside the WordPre
 - [ ] Verify native SDK nonce handling and site/network scope isolation. Confirm that a failed nonce or capability check keeps the saved license.
 - [ ] Test new purchases, activation, site limits, site moves, staging sites, network installations, refunds, cancellation, renewal, and expiry.
 - [ ] Test invalid responses, rate limits, service outages, and stale license data.
-- [ ] Verify that confirmed expiry stops backup servers, SSO, and custom field updates. Keep LDAP password login, group rules, local recovery, saved settings, and user data. Verify that login never calls the license server.
+- [ ] Verify that confirmed expiry stops backup servers, SSO, and automatic LDAP field mapping. Keep LDAP password login, group rules, local recovery, saved settings, and user data. Verify that login never calls the license server.
 - [ ] Verify that renewal restores Pro features and that a service error keeps the last verified status. Check the SDK through WordPress scheduled plugin updates on a live site and network. Confirm that no separate license event is added.
 - [ ] Confirm that keys and update tokens are not sent in browser URLs or retained in logs.
 - [ ] Test package download authorization and ensure that a license for a different product cannot download Pro.
@@ -144,7 +144,7 @@ Service references: [EDD API](https://easydigitaldownloads.com/docs/software-lic
 - [ ] Record exact WordPress, PHP, LDAP server, and operating system versions for each result.
 - [ ] Resolve all authentication and migration failures before public release.
 - [ ] Update plugin headers, readme, stable tag, changelog, screenshots, and upgrade notice together.
-- [ ] State which features remain in Free and which need Pro for new installations. State that 1.x sites using backup LDAP servers, SSO, or custom user fields must install the Pro ZIP for either paid plan directly. List security changes that can require administrator action.
+- [ ] State which features remain in Free and which need Pro for new installations. State that 1.x sites using backup LDAP servers, SSO, or automatic LDAP field mapping must install the Pro ZIP for either paid plan directly. List security changes that can require administrator action.
 - [ ] Publish a recovery guide with the tested `SLL_DISABLE_LDAP` method and `sll_settings_backup_v1` backup key. Do not publish secrets or real customer settings.
 - [ ] Use the existing WordPress.org listing for the rewrite, then verify the generated package from that listing. [Plugin Developer FAQ](https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/)
 

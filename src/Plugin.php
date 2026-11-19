@@ -18,6 +18,7 @@ final class Plugin {
 		$client = new Ldap_Client( $settings );
 		$auth   = new Authenticator( $settings, $client );
 		$auth->register();
+		( new Metadata( $settings ) )->register();
 		if ( is_admin() ) {
 			( new Admin( $settings, $client ) )->register();
 			( new Commerce( $settings ) )->register();

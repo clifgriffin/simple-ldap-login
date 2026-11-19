@@ -28,7 +28,8 @@ This table defines the implemented plan split. Local checks use product access f
 | Site and central network settings | Yes | Yes | Yes |
 | Connection and login tests, and security fixes | Yes | Yes | Yes |
 | Server SSO with a trusted server identity | No | Yes | Yes |
-| Custom metadata mappings and suffix settings | No | Yes | Yes |
+| Public metadata filter and safe writes | Yes | Yes | Yes |
+| Automatic LDAP metadata mappings and suffix controls | No | Yes | Yes |
 | Group-to-role rules | No | Yes | Yes |
 | Standard profile updates at login | No | Yes | Yes |
 | Scheduled account import | No | No | Yes |
@@ -95,6 +96,8 @@ For emergency access, set `define( 'SLL_DISABLE_LDAP', true );` in `wp-config.ph
 
 Keep the two custom metadata keys: one for the LDAP source value and one for the WordPress value. Update the WordPress value only when the LDAP source changes. Keep local edits between source changes.
 
+The public `sll_user_meta_data` filter runs in every edition without a license. Free passes an empty array to callbacks and safely writes their returned values with the saved suffixes. Licensed Pro adds mapped LDAP values before the public filter runs. Automatic attribute reads and mapping controls remain in Pro.
+
 Keep existing public hooks where they remain safe. Document each changed or removed method, filter, and global API before release. Keep the current settings format unless a feature requires a change.
 
 Security changes can require administrator action. Examples include failed TLS validation, an unsafe metadata target, an unreadable stored secret, or an untrusted SSO identity. Show a clear settings error and a recovery action. Do not silently remove group rules, allow local password fallback, or authenticate an unknown identity to make an old configuration appear to work.
@@ -107,7 +110,7 @@ External tracking needs consent. Describe service calls and their data. Keep pro
 
 A connected service can install a purchased package at the user's explicit request. The service must make its role and the external package source clear. An upgrade flow needs those controls; a license check alone does not authorize installation. [Plugins Team clarification](https://make.wordpress.org/plugins/2017/03/16/clarification-of-guideline-8-executable-code-and-installs/)
 
-The directory package excludes SSO and custom field code. Sites that need those features, including 1.x upgrades, use Pro. Review the final packages against the directory rules before distribution; an upgrade notice alone does not establish compliance.
+The directory package excludes SSO and automatic LDAP metadata mapping code. It includes the public metadata filter and safe writes for integration values. Sites that need SSO or automatic mappings, including 1.x upgrades, use Pro. Review the final packages against the directory rules before distribution; an upgrade notice alone does not establish compliance.
 
 Do not include an external updater in the directory package. Include `composer.json` and required runtime files. Exclude development tools, test folders, and unused files from the distributed ZIP. [Common issues](https://developer.wordpress.org/plugins/wordpress-org/common-issues/)
 

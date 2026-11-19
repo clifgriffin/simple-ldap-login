@@ -6,11 +6,11 @@ Use the [Docker test environments](docs/docker-tests.md) to test the Free, Pro, 
 
 Use Active Directory or OpenLDAP accounts to log in to WordPress. The plugin requires WordPress 6.5 or later and PHP 8.1 or later, with LDAP, OpenSSL, and iconv.
 
-Version 2.0 is in development. Complete the [release checks](docs/release-checklist.md) before production use. Source checks use simulated directory responses. Docker tests use real WordPress, MariaDB, OpenLDAP, Samba AD, and Apache server sign-on. Microsoft AD and Kerberos still need deployment tests.
+Version 2.0.1 restores integration filters and adds hook documentation. Complete the [release checks](docs/release-checklist.md) before each release. Source checks use simulated directory responses. Docker tests use real WordPress, MariaDB, OpenLDAP, Samba AD, and Apache server sign-on. Microsoft AD and Kerberos still need deployment tests.
 
-Free includes password login, account creation, required groups, nested and primary AD groups, standard profile attributes, network settings, and one LDAP server. Pro costs USD 99 per year and adds backup LDAP servers, server SSO, custom metadata mappings, group role rules, and profile updates. Enterprise costs USD 499 per year and adds scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. Both paid plans cover one site. Both paid plans use the same Pro ZIP.
+Free includes password login, account creation, required groups, nested and primary AD groups, standard profile attributes, network settings, and one LDAP server. Pro costs USD 99 per year and adds backup LDAP servers, server SSO, custom metadata mappings, group role rules, and profile updates. Enterprise costs USD 499 per year and adds scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. Both paid plans cover one site. Both paid plans use the same Pro ZIP. The `sll_user_meta_data` filter works in every edition without a license. Automatic LDAP mappings remain a paid feature.
 
-For a direct upgrade from 1.x, install the Pro ZIP and activate a Pro or Enterprise license if the site uses backup LDAP servers, server SSO, or custom user fields. Install Free for LDAP password login without those features. Test the upgrade on a site copy and keep a working local administrator account.
+For a direct upgrade from 1.x, install the Pro ZIP and activate a Pro or Enterprise license if the site uses backup LDAP servers, server SSO, or automatic LDAP-to-user-meta mapping. The `sll_user_meta_data` filter works in Free. Test the upgrade on a site copy and keep a working local administrator account.
 
 ## Development
 
@@ -47,7 +47,7 @@ The ZIPs in `dist/` are:
 
 | Command | ZIP | Contents |
 | --- | --- | --- |
-| `build:free` | `simple-ldap-login.zip` | Basic LDAP login; excludes SSO and custom metadata code |
+| `build:free` | `simple-ldap-login.zip` | LDAP login and the metadata filter; excludes SSO and automatic metadata mappings |
 | `build:pro` | `simple-ldap-login-pro.zip` | Pro and Enterprise features; the purchased child product controls access |
 
 Every ZIP contains the `simple-ldap-login` folder and `Simple-LDAP-Login.php` entry file. Install one edition. It replaces the existing package and does not require an add-on. `npm run plugin-zip` builds Free.
@@ -98,7 +98,7 @@ The shared Composer manifest includes the PaidCommunities SDK. Free shows direct
 
 The plugin keeps its entry file, `Simple-LDAP-Login.php`, and settings option, `sll_settings`. It uses the original site or network scope. Migration reads the older `simpleldap_*` options, makes one `sll_settings_backup_v1` backup, and keeps the old options and unknown settings keys. A save changes only the submitted fields.
 
-There are two packages: Free and Pro. The Pro ZIP supports both paid plans and checks one parent product ID. No eligibility flag or separate migration package is required. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro ZIP and activate a Pro or Enterprise license to retain those features. Free keeps the saved values and shows a notice if they are configured, but it cannot run code that is absent from its ZIP.
+There are two packages: Free and Pro. The Pro ZIP supports both paid plans and checks one parent product ID. No eligibility flag or separate migration package is required. A 1.x site that uses backup LDAP servers, SSO, or automatic LDAP field mapping must install the Pro ZIP and activate a Pro or Enterprise license to retain those features. Free keeps the saved values and shows a notice if they are configured, but it cannot run code that is absent from its ZIP.
 
 An active Pro installation rejects an incoming ZIP that lacks the Pro files. If WordPress deactivated the plugin before this check, the guard restores its original activation scope. To choose Free, deactivate Pro before installing Free.
 
@@ -112,7 +112,7 @@ The backup can contain old weakly encrypted credentials. Restrict database backu
 
 LDAP checks run before the core password handlers. LDAP-only mode blocks core username, email, and application password fallback for other users. Local administrators retain local password recovery unless an existing `sll_force_ldap` filter explicitly disables it. Other WordPress authentication and user checks remain installed. Group denial blocks local fallback for other users.
 
-For Active Directory, a verified UPN or domain login uses the directory account name when no WordPress account matches the entered name. Existing exact login names are kept. New accounts receive a random local password, never the LDAP password. Standard profile values are set during account creation. In editions with custom metadata, the two original suffix keys remain. Local edits are kept until the LDAP source value changes. Mappings cannot change protected WordPress account metadata.
+For Active Directory, a verified UPN or domain login uses the directory account name when no WordPress account matches the entered name. Existing exact login names are kept. New accounts receive a random local password, never the LDAP password. Standard profile values are set during account creation. The public metadata filter uses the two original suffix keys in every edition. Automatic LDAP attribute mappings require an active paid license. Local edits are kept until the LDAP source value changes. Mappings cannot change protected WordPress account metadata.
 
 Server SSO is included in Pro and Enterprise. It requires a web server that authenticates the user and sets `REMOTE_USER`. It also requires a nonempty search account password and a unique LDAP user result. `DOMAIN\name` identities must match the configured Login domain. See [server SSO](docs/server-sso.md).
 
@@ -132,9 +132,21 @@ Deactivation keeps your settings. Uninstall removes them only if an administrato
 
 ## Extension hooks
 
-The legacy filters remain: `sll_get_setting`, `sll_force_ldap`, `sll_remove_default_authentication_hook`, `sll_ldap_auth`, `sll_user_has_groups`, and `sll_user_data`. The custom metadata feature retains `sll_user_meta_data` in Pro. The actions `sll_auth_success` and `sll_auth_failure` remain. A compatibility class provides the old global object and its settings methods. The old `adLDAP` object and its directory administration methods are no longer available.
+All seven filter names from version 1.8.0 remain. Their scope is listed below. An upgrade is not fully compatible with every old callback.
 
-`false` from `sll_force_ldap` means that the administrator must use LDAP. This inverted legacy meaning is retained. The hook named `sll_remove_default_authentication_hook` now controls fallback policy without removing core or third-party filters. `sll_ldap_auth` can reject a successful bind; it cannot turn a failed bind into a valid identity. `sll_auth_success` now runs for both new and existing LDAP accounts.
+| Filter | Version 2.0 behavior |
+| --- | --- |
+| `sll_get_setting` | Receives the setting value and key, including calls through the old global object. |
+| `sll_force_ldap` | Keeps the inverted boolean meaning in legacy recovery mode. Selected recovery accounts and Off mode do not use this filter. Existing sites migrate to legacy mode. |
+| `sll_remove_default_authentication_hook` | Controls local password fallback. It does not remove WordPress filters. Group denial still blocks fallback for users without a recovery exception. |
+| `sll_ldap_auth` | Receives a boolean bind result for password login and server SSO. It can deny access but cannot permit a failed bind. |
+| `sll_user_has_groups` | Receives the boolean group result and can change it. It also runs when no groups are configured. |
+| `sll_user_data` | Receives the account fields before creation, including `user_nicename`. It does not run for existing accounts. |
+| `sll_user_meta_data` | Runs in every edition without a license. Free supplies an empty array; integrations can return custom metadata. Licensed Pro supplies mapped LDAP values. Protected account keys cannot be written. |
+
+Metadata callbacks work in Free and after a paid license expires. Saved suffixes still apply to values returned by callbacks. Automatic LDAP mappings and the mapping editor remain in Pro. The actions `sll_auth_success` and `sll_auth_failure` remain. A compatibility class provides the old global object and its settings methods. The old `adLDAP` object and its directory administration methods are no longer available.
+
+`false` from `sll_force_ldap` means that the administrator must use LDAP. Callbacks that used `sll_ldap_auth` to permit a failed bind must change. `sll_auth_success` now runs for both new and existing LDAP accounts. The filter checks in `tests/filters.php` run with `php tests/run.php` and `php tests/run.php paid`.
 
 Directory modules can use `sll_ldap_entry` to add checked group data and `sll_account_verified` to reject an identity before account update actions. `sll_ldap_hosts` selects the servers for a connection; Free supplies only the primary server, and the paid module adds backup servers after a local license check. `sll_settings_defaults` and `sll_validate_setting` add module defaults and input validation. `sll_settings_saved` reports a successful settings write with the scope and before/after arrays. These are local hooks; they do not send data to an external service.
 
@@ -142,7 +154,7 @@ Extensions can register through `sll_loaded`, which supplies the settings and au
 
 ## Product plan
 
-Pro includes backup LDAP servers, server SSO, custom user fields, group role rules, and profile updates. Enterprise includes Pro plus scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. A 1.x site that uses backup LDAP servers, SSO, or custom user fields must install the Pro ZIP and activate a Pro or Enterprise license. Central network settings remain free. Multiple independent directories and network configuration templates remain planned features.
+Pro includes backup LDAP servers, server SSO, automatic LDAP field mapping, group role rules, and profile updates. Enterprise includes Pro plus scheduled account import and access removal, multisite membership rules, and audit history with retention and CSV export. A 1.x site that uses backup LDAP servers, SSO, or automatic LDAP field mapping must install the Pro ZIP and activate a Pro or Enterprise license. Central network settings remain free. Multiple independent directories and network configuration templates remain planned features.
 
 PaidCommunities manages purchases, license activation, and status checks. Free has a Go Pro tab with both plan feature lists and direct checkout links. It has no license form and loads no purchase service scripts. Pro replaces Free in the same plugin folder. Its License tab shows the plan returned by PaidCommunities. The SDK checks the parent product and saves the purchased child IDs. Native SDK handlers manage activation and deactivation. Live purchase and published release tests remain required. See the [product plan](docs/product-plan.md).
 

@@ -266,6 +266,7 @@ echo 'Settings and secret checks passed: ' . $GLOBALS['sll_test_count'] . ".\n";
 require __DIR__ . '/auth.php';
 require __DIR__ . '/recovery-settings.php';
 require __DIR__ . '/ldap.php';
+require __DIR__ . '/filters.php';
 if ( SLL_TEST_PAID ) { require dirname( __DIR__ ) . '/pro/tests/features.php'; }
 define( 'SLL_DISABLE_LDAP', true );
 sll_auth_setup( array( 'enabled' => true, 'sso_enabled' => true ) );

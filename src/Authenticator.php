@@ -160,9 +160,10 @@ final class Authenticator {
 			$data = array_merge(
 				$this->profile_data( $entry ),
 				array(
-					'user_login' => $username,
-					'user_pass'  => wp_generate_password( 64, true, true ),
-					'role'       => $role,
+					'user_login'    => $username,
+					'user_nicename' => strtolower( $this->attribute( $entry, 'ol_login' ) ),
+					'user_pass'     => wp_generate_password( 64, true, true ),
+					'role'          => $role,
 				)
 			);
 			if ( '' === $data['display_name'] ) {

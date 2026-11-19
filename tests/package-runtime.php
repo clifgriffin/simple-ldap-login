@@ -207,7 +207,7 @@ if ( $sll_full ) {
 	package_check( array( $sll_root . '/pro/src' ) === $sll_pro_paths && ! isset( $sll_loaders[ $sll_root . '/pro/vendor' ] ), 'The shared Composer loader serves Pro classes.' );
 }
 package_check( ! method_exists( SimpleLdapLogin\Ldap_Client::class, 'authenticate_sso' ), 'The shared LDAP client has no SSO implementation.' );
-package_check( ! empty( $sll_hooks['sll_account_loaded'] ) === $sll_full, 'The full package registers custom metadata.' );
+package_check( class_exists( SimpleLdapLogin\Metadata::class ) && ! empty( $sll_hooks['sll_account_loaded'] ), 'Every package registers legacy metadata support.' );
 package_check( ! empty( $sll_hooks['sll_settings_tabs'] ), 'Both packages register purchase and license controls.' );
 if ( $sll_full ) {
 	$sll_group_data = ( new SimpleLdapLogin\Pro\Roles( $sll_settings ) )->groups( array(), $sll_connection, $sll_user, 'alice' );
@@ -260,8 +260,14 @@ if ( $sll_existing ) {
 }
 package_check( true === $sll_settings->save( array( 'user_meta_data' => array( array( 'telephoneNumber', 'phone', 'string' ) ) ) ), 'The settings store retains metadata definitions.' );
 do_action( 'sll_account_loaded', new WP_User(), array( 'telephonenumber' => array( '5551002000' ) ) );
-package_check( isset( $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_local' : 'phone_wp' ] ) === ( $sll_full && $sll_licensed ), 'Only a licensed Pro package copies custom metadata.' );
-if ( $sll_full && $sll_licensed ) {
-	package_check( '5551002000' === $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_local' : 'phone_wp' ] && '5551002000' === $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_directory' : 'phone_ldap' ], 'The real metadata module keeps both old keys.' );
-}
+package_check( isset( $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_local' : 'phone_wp' ] ) === ( $sll_full && $sll_licensed ), 'Only a licensed Pro package maps LDAP metadata.' );
+$sll_metadata_calls = 0;
+add_filter( 'sll_user_meta_data', static function ( $values ) use ( &$sll_metadata_calls, $sll_full, $sll_licensed ) {
+	++$sll_metadata_calls;
+	package_check( ( $sll_full && $sll_licensed ? array( 'phone' => '5551002000' ) : array() ) === $values, 'The packaged filter receives mapped values only with a licensed Pro package.' );
+	$values['phone'] = 'filtered';
+	return $values;
+} );
+do_action( 'sll_account_loaded', new WP_User(), array( 'telephonenumber' => array( '5551002000' ) ) );
+package_check( 1 === $sll_metadata_calls && 'filtered' === $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_local' : 'phone_wp' ] && 'filtered' === $sll_meta[1][ str_starts_with( $sll_scenario, 'v1' ) ? 'phone_directory' : 'phone_ldap' ], 'Every package filters metadata once and keeps both old keys without a license requirement.' );
 echo 'Production package runtime passed: ' . $sll_edition . '/' . $sll_scenario . ".\n";

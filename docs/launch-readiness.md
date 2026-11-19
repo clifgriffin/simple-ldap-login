@@ -18,6 +18,14 @@ Updated: 2026-11-19. Catalog publication and checkout were verified on 2026-11-1
 
 - On 2026-11-19, the final paid ZIP replaced the parent release file. PaidCommunities names the download `simple-ldap-login-2.0.0.zip`. The release remains Released. Its admin download matches `dist/simple-ldap-login-pro.zip`: 2,539,903 bytes, SHA-256 `d6a76611faee4d616197a23fb24b9c8faabf7f4e97db942a3f94de500ac699a6`. Both policy links are present and the preview statement is absent. Only `readme.txt` changed from the ZIP used for the integration and update tests.
 
+## WordPress.org release prepared: 2026-11-19
+
+The local SVN checkout at `/Users/cliftongriffin/Repositories/WP.org/simple-ldap-login` has the Free 2.0.0 package in `trunk/` and `tags/2.0.0/`. All 1,642 files in each tree match the final Free ZIP exactly. The ZIP is 2,512,833 bytes, SHA-256 `227158bdf6942c5620a70a32e44b3ef28a70e1ea6b4b713cf84e42f0fd8f0deb`. Only the readme changed from the previous tested Free ZIP. The 2.0.0 changelog describes customer changes and omits build details and paid-plan notes. The eight listing assets are also staged; old duplicate screenshots are scheduled for removal.
+
+The first commit was rejected because the saved HTTPS account was `reviewbird`, which cannot write to this plugin. No SVN revision was created. The working copy remains on HTTPS. The user will authenticate with the plugin maintainer account and commit the prepared release. No further commit was attempted after the user took over publication.
+
+SVN publication was confirmed on 2026-11-19: artwork revision `3812485`, trunk revision `3812496`, and 2.0.0 release revision `3812516`, all committed by `clifgriffin`.
+
 ## Open checks and user decision
 
 - The browser receipt-download wait timed out. On 2026-11-19, the user chose to assume that download works and stop that test. It is unverified, not a passed test. The separate SDK downloads and WordPress updates passed for both plans.

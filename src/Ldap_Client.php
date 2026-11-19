@@ -71,7 +71,8 @@ class Ldap_Client {
 				}
 				$bind_name = $ad ? $this->bind_name( $username ) : ( $dn ? $dn : $attribute . '=' . ( new EscapedValue( $username ) )->forDn() . ',' . $base );
 				$bound     = $this->bind( $connection, $bind_name, $password );
-				if ( is_wp_error( $bound ) || ! apply_filters( 'sll_ldap_auth', true ) ) {
+				$allowed   = apply_filters( 'sll_ldap_auth', ! is_wp_error( $bound ) );
+				if ( is_wp_error( $bound ) || ! $allowed ) {
 					return is_wp_error( $bound ) ? $bound : $this->error();
 				}
 				$entry = $this->find_user( $connection, $username, $ad ? null : $bind_name );

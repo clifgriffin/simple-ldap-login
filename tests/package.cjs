@@ -161,6 +161,17 @@ try {
 		);
 		const main = zip.readAsText( mainFile );
 		const readme = zip.readAsText( `${ prefix }readme.txt` );
+		assert.equal(
+			main.match( /^ \* Version: (.+)$/m )[ 1 ],
+			manifest.version
+		);
+		assert(
+			main.includes( `define( 'SLL_VERSION', '${ manifest.version }' );` )
+		);
+		assert.equal(
+			readme.match( /^Stable tag: (.+)$/m )[ 1 ],
+			manifest.version
+		);
 		assert(
 			readme.startsWith(
 				edition !== 'free'
@@ -191,7 +202,7 @@ try {
 					php
 				)
 			);
-			assert( ! php.includes( 'update_user_meta(' ) );
+			assert( names.includes( `${ prefix }src/Metadata.php` ) );
 			assert( ! php.includes( "$_SERVER['REMOTE_USER']" ) );
 		} else {
 			for ( const file of [

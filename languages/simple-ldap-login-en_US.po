@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Simple LDAP Login 2.0.0\n"
+"Project-Id-Version: Simple LDAP Login 2.0.1\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/simple-ldap-login\n"
 "Last-Translator: Simple LDAP Login\n"
