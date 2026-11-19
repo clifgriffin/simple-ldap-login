@@ -2,6 +2,14 @@
 
 Updated: 2026-11-19. Catalog publication and checkout were verified on 2026-11-18.
 
+## Version 2.0.1 released: 2026-11-19
+
+- Free source: `6812ba116cfba4a3f60286263791299e5d864640`. Paid source: `c188910a0083c58ab8d6e10dfd77bad50c9aa43a`. Both branches and the `2.0.1` tags were pushed to GitHub. Both source-commit check runs passed.
+- The full release checks passed: source tests, PHP standards, JavaScript and CSS lint, package checks, all 24 catalogs, and all 36 real WordPress/OpenLDAP/Samba AD configurations. Composer validation and the production dependency audit passed. See [Plugin Check](plugin-check.md) for its findings.
+- The final readme copy changed after the matrix ZIPs were built. Every other file in each final ZIP matches its tested package. Both readmes and the plugin headers identify 2.0.1.
+- PaidCommunities released 2.0.1 on the Simple LDAP Login parent product for both paid plans. Its admin download matches the final paid ZIP exactly: 1,915,367 bytes, SHA-256 `c3bfaa2f64eecb8dbdc12bd4f1fb9e3da1596f007d9b27aa23b369a5734e9fb5`.
+- SVN revision `3812605` published Free to `trunk/` and `tags/2.0.1/`, with stable tag 2.0.1. All 768 files in the public WordPress.org download match the final Free ZIP. The local build is 1,888,283 bytes, SHA-256 `f0f38c44f4eb7a35f440e21e434b60cf930148db72d4e50a224081fc856191e3`. Existing IDE files were excluded from the commit.
+
 ## Prepared
 
 - Parent: `prd_9TSP2lBG2KzRAHhQ`, Simple LDAP Login. Pro and Enterprise remain linked children.

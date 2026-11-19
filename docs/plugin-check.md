@@ -1,5 +1,9 @@
 # Plugin Check
 
+## Version 2.0.1 checks: 19 November 2026
+
+Plugin Check 2.2.0 ran against the final extracted Free and Pro 2.0.1 ZIPs in separate Docker WordPress sites with runtime checks enabled. Free had no errors and 32 warnings. Pro had the expected external `Update URI` error and 49 warnings. The warnings concern the retained short hook and global names, the translation loader, and the paid readme's historical 2.0.0 upgrade notice. The 2.0.1 upgrade notice is 159 characters in both readmes. No warnings were hidden.
+
 Plugin Check 2.2.0 ran against the installed release ZIPs in isolated Docker WordPress sites on 18 November 2026. The sites used WordPress 7.1.4 and PHP 8.4.27. The CLI bootstrap enabled the runtime checks.
 
 | Package | Errors | Warnings |
