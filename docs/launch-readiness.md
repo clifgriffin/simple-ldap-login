@@ -1,0 +1,34 @@
+# PaidCommunities launch record
+
+Updated: 2026-11-19. Catalog publication and checkout were verified on 2026-11-18.
+
+## Prepared
+
+- Parent: `prd_9TSP2lBG2KzRAHhQ`, Simple LDAP Login. Pro and Enterprise remain linked children.
+- Parent release: Version 2.0.0, Released on 2026-11-18 after user approval. The file tested that day was: `simple-ldap-login-pro-2.0.0.zip`, 2,539,878 bytes. Minimum WordPress: 6.5. Tested WordPress: 7.1.4. Minimum PHP: 8.1.
+- The admin download on 2026-11-18 matched the local paid build at that time. SHA-256: `350ea34aca1140e30c00f6f9bc40b1715ec319bf56bb16186811e80dd39cde9e`.
+- Shared description, both icon sizes, both banner sizes, and eight screenshots were saved on the parent. Both plans use these assets and the same paid ZIP.
+- Pro and Enterprise are Published child products. Public checkout pages show USD 99 and USD 499 per year. Each plan covers one site.
+- Live and test Stripe connections show Connected. Tax calculation is off.
+- The previous 36-configuration integration matrix passed. See [test results](testing.md).
+- Real SDK activation and parent update checks passed for Pro and Enterprise. The service returned the correct child ID in each case. Both temporary `.test` activations were removed. No customer license was changed.
+- Published download and WordPress dashboard update tests passed with both Pro and Enterprise test licenses. Each SDK request returned 2.0.0 from the parent. Each downloaded ZIP matched the tested SHA-256. Settings, migration backups, and activation stayed unchanged. Temporary service activations were removed.
+- The user completed the Pro preview checkout with Stripe test card 4242. The receipt showed order `ord_9Tb7iwrkZowdvrVM`, USD 99, an issued license key, and a download link. The receipt stated that a confirmation email was sent; inbox delivery was not checked. No real payment was made.
+- WordPress Plugin Check completed on both ZIPs. The Free upgrade notice was shortened and checked again. See [Plugin Check](plugin-check.md).
+
+## Open checks and user decision
+
+- The browser receipt-download wait timed out. On 2026-11-19, the user chose to assume that download works and stop that test. It is unverified, not a passed test. The separate SDK downloads and WordPress updates passed for both plans.
+- Enterprise checkout and the payment lifecycle tests for cancellation, renewal, refunds, and plan changes remain untested against the service. Source tests cover license status changes with controlled responses.
+- Tax calculation is off. The business's tax and checkout terms still need review. The public [privacy policy](https://simpleldaplogin.com/privacy/) and [terms](https://simpleldaplogin.com/terms/) were verified and linked in both readmes on 2026-11-19.
+- The final paid readme removes the preview statement and links the privacy policy and terms. Its rebuilt ZIP is 2,539,903 bytes, SHA-256 `d6a76611faee4d616197a23fb24b9c8faabf7f4e97db942a3f94de500ac699a6`. Only `readme.txt` changed from the tested ZIP. Final upload and download verification are pending in Chrome.
+
+## Optional hosted pricing page
+
+This issue does not block launch. The plugin's Buy Pro, Buy Enterprise, and Get Enterprise links use direct checkout URLs through `Commerce::checkout_url()`. No customer link to the hosted pricing page was found in this repository. Fix its editor only if that page will be used.
+
+The product family editor still does not retain its title, description, and feature changes. On 2026-11-18, both plan cards were filled with the implemented features and saved. After reload, the customer preview again showed `Feature Example 1` and the generic website description. Do not use this hosted pricing page until the provider fixes it. The direct checkout links show the correct product and annual price.
+
+## Test and live payments
+
+The dashboard's Test label only selects the records shown. It does not change checkout payment processing. Public checkout URLs use live Stripe keys. Use **Products > Preview Checkout** for test payments, and confirm the `TEST MODE` label and Stripe test key mode. Preview tokens expire after 30 minutes. Do not put these tokens in documentation or public links. See [PaidCommunities test-mode documentation](https://paidcommunities.com/documentation/getting-started/test-mode).

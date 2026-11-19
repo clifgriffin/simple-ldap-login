@@ -11,7 +11,7 @@ The parent product is **Simple LDAP Login**, ID `prd_9TSP2lBG2KzRAHhQ`. Activati
 | Pro | USD 99 | 1 | `prd_9QyrKxQpvZGrcCW8` | `plan_9R8xkMlq1nmCekmG` |
 | Enterprise | USD 499 | 1 | `prd_9R92jB1prxMfJR36` | `plan_9R937DcDDy4wMH4x` |
 
-Both child products were linked to the parent in PaidCommunities on 2026-11-17. The parent remains Draft, with no release assigned. The product family `prgrp_9R8wuq4vA3Dtc9b8` is separate from the parent product. Checkout uses the child product and its billing plan. A family ID, billing plan, price, or submitted product field cannot enable features.
+Both child products were linked to the parent in PaidCommunities on 2026-11-17. The parent remains Draft. Version 2.0.0 was uploaded and released on 2026-11-18 after user approval. Its downloaded ZIP matches the local tested build. The product family `prgrp_9R8wuq4vA3Dtc9b8` is separate from the parent product. Checkout uses the child product and its billing plan. A family ID, billing plan, price, or submitted product field cannot enable features.
 
 ## SDK integration
 
@@ -60,4 +60,6 @@ Activation sends the license key, site domain, plugin version, parent product ID
 
 Source tests run the native SDK handlers and updater with controlled HTTP responses. They cover both child products and storage scopes, plan changes, missing and malformed child IDs, cache clearing, authorization failure, expiry, renewal, copied sites, and encrypted storage. Package tests check both plans in the same paid ZIP. Docker fixtures use that ZIP for the Pro and Enterprise test sites.
 
-Before release, test completed purchases, live plan changes, expiry, renewal, refunds, cancellation, site limits, staging, and a published parent release download. No release was published by this update. See the [release checklist](release-checklist.md).
+Real API activation and parent update checks passed for both child products on 2026-11-18. The tests used existing licenses restricted to `.test` domains, and both temporary activations were removed. See the [launch record](launch-readiness.md).
+
+The Pro test checkout issued a license and receipt. Published parent downloads and WordPress updates passed for both plans. The browser receipt-download test was skipped at the user's request. Payment lifecycle and other service acceptance tests remain open in the [launch record](launch-readiness.md). See the [release checklist](release-checklist.md).

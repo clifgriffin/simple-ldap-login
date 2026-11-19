@@ -1,5 +1,17 @@
 # Checks completed
 
+## Launch checks: 2026-11-18 and 2026-11-19
+
+The latest paid ZIP was uploaded to the parent and released as version 2.0.0 after user approval. Its admin download matches the local ZIP by SHA-256. Real SDK activation and parent update checks pass for both test licenses, and both temporary service activations were removed. The local PHP 8.4 OpenLDAP integration checks also pass for Free and both paid plans.
+
+Plugin Check 2.2.0 ran on the installed ZIPs. The Free upgrade notice was shortened and checked again. See [Plugin Check results](plugin-check.md) and the [launch record](launch-readiness.md) for remaining checkout checks. The unused hosted pricing page does not block launch.
+
+Published parent downloads and WordPress updates pass for Pro and Enterprise. The tests use the SDK response for an older version and the same core update method used by the WordPress dashboard. The downloaded ZIP matches the tested SHA-256. Settings, migration backups, and activation are unchanged. Both temporary service activations were removed. The first Pro attempt used the single-plugin update method with an automatic-update skin; this deactivated the plugin. The test was corrected to use the dashboard method, then passed. No product code change was needed.
+
+The Pro test checkout receipt showed a license key and download link. The browser download wait timed out; the user chose to skip that check on 2026-11-19. It is not recorded as passed. Both separate SDK downloads passed.
+
+The readmes were finalized on 19 November. Both now link to the privacy policy and terms. Both ZIPs were rebuilt. An archive comparison confirmed the same file list and identical runtime files; only `readme.txt` changed. WordPress.org banners, icons, and screenshots passed filename, dimension, file-size, and local SVN copy checks.
+
 ## Parent product update: 2026-11-17
 
 PaidCommunities SDK 0.0.5 is installed. The parent product was created in Chrome, and both child products were linked to it. The parent remains Draft. No release was published.
@@ -96,6 +108,6 @@ See the current [Plugin Check report](plugin-check.md) for the Free and Pro pack
 
 Complete the [release checklist](release-checklist.md). Microsoft AD DS, domain trusts, Kerberos negotiation, expired certificates, customer settings, and named second-factor integrations still need acceptance tests. Samba and Apache Basic authentication do not establish support for every AD policy or SSO setup.
 
-PaidCommunities activation and license checks are implemented. Source and Docker tests use controlled service responses. Live account tests and automatic external updates remain required. Pro remains a local preview. Sites that use SSO or custom user fields in 1.x must upgrade directly to Pro and activate a license. The previously uploaded draft ZIP also needs replacement before release.
+PaidCommunities activation and parent license checks pass against the real API for both plans. Source and Docker tests also use controlled service responses. The Pro test checkout and published SDK downloads and updates passed. Remaining service checks are listed in the launch record. The current paid ZIP is Released on the parent. Sites that use SSO or custom user fields in 1.x must upgrade directly to Pro and activate a license. See the [launch record](launch-readiness.md).
 
-The Free Go Pro screen lists all nine paid feature groups and links directly to the single annual plan checkout. It has no license form and loads no commerce scripts. Pro has license controls without purchase offers. Screen tests cover both editions in site and network scope, including retained license records. JavaScript tests cover the Pro activation component, API adapter, and failure responses. Browser checks verify the direct checkout destination and the Free screen. Live checkout is blocked because the product is Draft; release and payment setup are still required.
+The Free Go Pro screen lists all nine paid feature groups and links directly to the Pro annual plan checkout. It has no license form and loads no commerce scripts. Pro has license controls without purchase offers. Screen tests cover both editions in site and network scope, including retained license records. JavaScript tests cover the Pro activation component, API adapter, and failure responses. Browser checks verify the direct checkout destination and the Free screen. Both child checkout pages now show their annual prices, and live and test Stripe connections show Connected. The parent release is Released.

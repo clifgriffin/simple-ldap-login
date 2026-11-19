@@ -1,21 +1,17 @@
 # Plugin Check
 
-Plugin Check 2.1.0 is installed and active on the Herd demo. On 30 October 2026, all default checks ran against the extracted release packages after the shared SDK integration, with PHP 8.4. This included all five runtime checks.
+Plugin Check 2.2.0 ran against the installed release ZIPs in isolated Docker WordPress sites on 18 November 2026. The sites used WordPress 7.1.4 and PHP 8.4.27. The CLI bootstrap enabled the runtime checks.
 
 | Package | Errors | Warnings |
 | --- | ---: | ---: |
-| Free | 0 | 20 |
-| Pro | 1 | 23 |
+| Free | 0 | 27 |
+| Pro | 1 | 42 |
 
-Free is the WordPress.org package. Pro has one `plugin_updater_detected` error because its preview header has `Update URI: false`. Pro uses external distribution. Do not submit it to WordPress.org. The header prevents WordPress.org from replacing it; an external update service is still required before release.
+The Pro error is `plugin_updater_detected`: WordPress.org rejects the `Update URI` header used by external update services. Pro uses `Update URI: https://paidcommunities.com` and is distributed through PaidCommunities. Do not submit the paid ZIP to WordPress.org.
 
-The remaining warnings are:
+The warnings concern the existing short `sll_*` and `SLL_*` names, WordPress core hook names, the `str_true()` helper, and `load_plugin_textdomain()`. The paid build also reports two short global variable names. The text-domain call loads the bundled PHP and MO catalogs. No warnings were hidden.
 
-- Short prefixes on existing `sll_*` hooks, `SLL_FEATURES_LOADED`, and the old `str_true()` helper. These names remain for compatibility.
-- WordPress core hooks `wp_authenticate_user` and `wp_login`. Their names must match WordPress.
-- `load_plugin_textdomain()`. WordPress.org language packs can load without this call. The plugin keeps it to load its bundled catalogs, including in the external packages.
-
-No warnings were hidden. The shared purchase and license code adds two settings hooks. Permission and nonce checks run in the same method that reads submitted license data; Plugin Check reports no missing nonce checks. The checks also found an invalid `Tested up to` format and private uninstall variable prefixes. These are fixed. Plugin Check does not grant formal WordPress.org approval.
+The first run also found that the Free upgrade notice exceeded 300 characters. The notice was shortened, the Free ZIP was rebuilt and installed, and Plugin Check passed again without that warning. That change did not affect the paid ZIP. On 19 November, both readmes were updated. The rebuilt ZIPs have the same runtime files as the tested packages; only `readme.txt` changed. Their short descriptions and upgrade notices remain within the directory limits. Plugin Check does not grant formal WordPress.org approval.
 
 ## Run the checks again
 
@@ -28,7 +24,7 @@ wp plugin check simple-ldap-login \
   --require="$HOME/Sites/simple-ldap-demo/wp-content/plugins/plugin-check/cli.php"
 ```
 
-Keep `plugin check` before the options. Plugin Check 2.1.0 needs this order to set up its runtime environment. Without early loading through `--require`, WP-CLI runs only static checks.
+Keep `plugin check` before the options. Plugin Check needs this order to set up its runtime environment. Without early loading through `--require`, WP-CLI runs only static checks.
 
 The demo links to the full source repository. Its checks can report development files that are excluded from releases. Check the release contents separately:
 

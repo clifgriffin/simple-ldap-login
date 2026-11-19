@@ -8,7 +8,7 @@ Build Free and Pro from one codebase. Sell Pro and Enterprise plans as child pro
 
 The 1.x upgrade path is narrow. Preserve saved settings, directory credentials, login rules, administrator recovery, and user data. Sites that use backup LDAP servers, SSO, or custom user fields must upgrade directly to Pro. There is no separate Legacy package, Transition package, or eligibility grant.
 
-Group-to-role rules, profile updates, scheduled import and access removal, multisite membership rules, and audit history with export are implemented. Multiple directories and network templates remain planned work. PaidCommunities activation and license checks are implemented. Live purchase tests and a published release update test remain required. Do not open sales or distribute the Pro preview until its release checks pass.
+Group-to-role rules, profile updates, scheduled import and access removal, multisite membership rules, and audit history with export are implemented. Multiple directories and network templates remain planned work. PaidCommunities activation and license checks are implemented. The Pro test checkout and published parent download and update tests have passed. Remaining service checks and the hosted pricing-page issue are listed in the [launch record](launch-readiness.md).
 
 ## Free, Pro, and Enterprise features
 
@@ -54,7 +54,7 @@ Use one paid ZIP for both tiers. Pro costs USD 99 per year for one site. Enterpr
 - Completed: test product access, the parent product ID and returned child IDs, missing and unknown products, renewal, expiry, service errors, and retained account suspensions with controlled responses.
 - Pending: live PaidCommunities purchases and product changes, refunds, cancellation, site limits, staging, network activation, and export tests.
 - Completed: initialize PluginConfig, connect its update controller to the paid package update URI, and bridge SDK license storage to encrypted site or network records.
-- Pending: a published release download and installation test, and the pricing-page feature storage fix. No release is assigned by this task.
+- Completed: parent release 2.0.0 is published. Pro and Enterprise SDK downloads and WordPress dashboard updates pass. The pricing-page feature storage issue remains open.
 
 Activation uses the parent product ID. The returned child product IDs select the paid plan. There is no retry with another product. Only a verified active entitlement enables a feature. Missing or unknown products keep paid features off and show a license-check prompt. A service error keeps the last verified state. Enterprise controls are disabled for Pro and link to the License tab; saved values remain. The pricing-page editor still does not retain its saved feature cards. See the catalog issue below.
 
@@ -67,7 +67,7 @@ Maintain one codebase and build two packages:
 | Package | Purpose | Update path |
 | --- | --- | --- |
 | Free | LDAP password login and the shared features listed above | WordPress.org |
-| Pro | Pro or Enterprise features, selected by the purchased child product | PaidCommunities SDK through the parent product; published release update test pending |
+| Pro | Pro or Enterprise features, selected by the purchased child product | PaidCommunities SDK through the parent product; published update tests passed for both plans |
 
 Both use the `simple-ldap-login` folder and `Simple-LDAP-Login.php` entry file. Install one package. Pro replaces Free and does not need an add-on.
 
@@ -129,9 +129,9 @@ Use PaidCommunities for Pro. Complete the SDK, outage, and data export checks be
 
 ### PaidCommunities catalog setup
 
-Updated on 2026-11-17:
+Updated on 2026-11-19:
 
-- Parent product: [Simple LDAP Login](https://admin.paidcommunities.com/products/prd_9TSP2lBG2KzRAHhQ), ID `prd_9TSP2lBG2KzRAHhQ`. Status: Draft, without a release. Pro and Enterprise are linked children. The parent holds the shared paid release. It is not sold.
+- Parent product: [Simple LDAP Login](https://admin.paidcommunities.com/products/prd_9TSP2lBG2KzRAHhQ), ID `prd_9TSP2lBG2KzRAHhQ`. Product status was Draft at the last check; version 2.0.0 is Released and both plan update tests pass. Pro and Enterprise are linked children. The parent holds the shared paid release. It is not sold.
 
 - Pro product: [Simple LDAP Login Pro](https://admin.paidcommunities.com/products/prd_9QyrKxQpvZGrcCW8), ID `prd_9QyrKxQpvZGrcCW8`, slug `simple-ldap-login-pro`.
 - Pro annual plan: `plan_9R8xkMlq1nmCekmG`, USD 99 per year, one site. Pro remains the default purchase choice, as the user requested.
@@ -139,10 +139,10 @@ Updated on 2026-11-17:
 - Enterprise annual plan: `plan_9R937DcDDy4wMH4x`, USD 499 per year, one site.
 - Product family: **Simple LDAP Login**, ID `prgrp_9R8wuq4vA3Dtc9b8`, with exactly the Pro and Enterprise products. The name and membership were verified after reload. Separate products carry separate feature entitlements. See [product families](https://paidcommunities.com/documentation/product-families/).
 - The previous USD 499 plan, `plan_9QysG8ogD3yHM8sO`, remains under the Pro product for existing records. Its Inactive status was verified in the dashboard.
-- No release is assigned by this task. The earlier release record was 2.0.0, Pending, named `Version 2.0.0 — internal preview`, with file `simple-ldap-login-pro-2.0.0.zip`. Recheck that record before use.
-- The earlier preview record listed WordPress 6.5, PHP 8.0, and `Tested up to` 7.1.3. Verify the current package requirements and update the release fields before sale.
-- The prior record said Stripe was not connected. Check current payment methods and complete live service tests before sales. License activation, product access checks, and feature restrictions are implemented. A published release update test remains required.
-- The hosted preview ZIP predates the SSO proof correction and product access checks. Replace it with a rebuilt paid ZIP after the release and live service checks pass.
+- The latest tested paid ZIP was uploaded to the parent on 2026-11-18 and released as version 2.0.0 after user approval. Its download checksum matches the local build. See the [launch record](launch-readiness.md). The earlier child release record was 2.0.0, Pending, named `Version 2.0.0 — internal preview`, with file `simple-ldap-login-pro-2.0.0.zip`. Recheck that record before use.
+- The new parent release lists WordPress 6.5, PHP 8.1, and `Tested up to` 7.1.4. These values match the current paid package and completed integration tests.
+- Live and test Stripe settings both showed Connected on 2026-11-18. Tax calculation was off. Complete payment lifecycle tests before sales. License activation, product access checks, and feature restrictions are implemented. Published release updates passed for both plans.
+- The old child preview ZIP predates the current licensing changes. Use the new parent release; keep the old child preview unpublished.
 - On 2026-11-02, backup LDAP servers moved to Pro and Enterprise. The Pro product description was updated in PaidCommunities and verified after reload. Free uses only the first saved server; it keeps backup addresses for later use with a paid license.
 
 Checkout URLs:
@@ -158,7 +158,7 @@ The visible browser Network panel confirmed that saving to `/v1/price_page_desig
 
 The issue was also reproduced in the product family editor on 2026-10-30. After Save and reload, both the title and feature fields were blank. The separate Pro and Enterprise product descriptions retained their feature lists and were verified after reload. Enterprise includes Pro's five feature groups plus scheduled import and access removal, multisite membership, and audit history with CSV export. Both plans cover one site.
 
-**PaidCommunities TODO:** Correct the pricing-page design storage, then save and verify the title and both feature lists in the family editor and on the customer page. The saved product descriptions provide the feature lists while the storage issue remains open. A provider support review may be required. No support message has been sent.
+**Optional:** Fix the pricing-page editor only if the hosted pricing page will be used. The current plugin links directly to each plan's checkout. No customer link to the hosted pricing page was found in this repository, so this issue does not block launch. No support message has been sent.
 
 ### Service comparison
 
