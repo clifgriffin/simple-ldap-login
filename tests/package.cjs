@@ -105,6 +105,8 @@ try {
 			'Simple-LDAP-Login.php',
 			'vendor/autoload.php',
 			'vendor/scoper-autoload.php',
+			'vendor/nesbot/carbon/LICENSE',
+			'vendor/directorytree/ldaprecord/license.md',
 			'composer.json',
 			'composer.lock',
 			'LICENSE',
@@ -124,10 +126,24 @@ try {
 		}
 		assert(
 			! names.some( ( name ) =>
-				/(?:^|\/)(?:tests|scripts|tools|node_modules|marketing|\.wordpress-org|\.git|\.env)(?:\/|$)/.test(
+				/(?:^|\/)(?:tests?|Testing|PHPStan|Cli|bin|scripts|tools|node_modules|marketing|\.wordpress-org|\.github|\.git|\.env)(?:\/|$)/i.test(
 					name
 				)
 			)
+		);
+		const carbonLanguages = `${ prefix }vendor/nesbot/carbon/src/Carbon/Lang/`;
+		assert.deepEqual(
+			names.filter( ( name ) => name.startsWith( carbonLanguages ) ),
+			[ `${ carbonLanguages }en.php` ],
+			'Carbon keeps only its default language; plugin translations remain complete.'
+		);
+		assert(
+			! names.some( ( name ) =>
+				/\/vendor\/.*\/(?:readme[^/]*|changelog[^/]*|SECURITY\.md|\.gitattributes|\.editorconfig|phpunit\.xml|phpmd\.yml|extension\.neon|docker-compose\.yml)$/i.test(
+					name
+				)
+			),
+			'Vendor development files stay out of releases.'
 		);
 		assert(
 			! names.some( ( name ) =>

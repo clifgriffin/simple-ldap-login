@@ -115,6 +115,9 @@ if ( 'unlicensed' !== $sll_scenario ) {
 }
 package_check( array( 'another-plugin-helper' => true ) === $GLOBALS['__composer_autoload_files'], 'Private dependency loading preserves other Composer helper files.' );
 $sll_classmap = require $sll_package_dir . '/vendor/composer/autoload_classmap.php';
+foreach ( $sll_classmap as $sll_class_file ) {
+	package_check( is_file( $sll_class_file ), 'The rebuilt class map contains no removed files.' );
+}
 package_check( isset( $sll_classmap['DateException'], $sll_classmap['DateMalformedIntervalStringException'] ), 'Composer can load the PHP 8.3 date exception stubs by their global names.' );
 $sll_psr4 = require $sll_package_dir . '/vendor/composer/autoload_psr4.php';
 foreach ( array_keys( $sll_psr4 ) as $sll_namespace ) {
@@ -124,6 +127,20 @@ package_check( class_exists( 'SimpleLdapLoginVendor\\LdapRecord\\Connection' ), 
 $sll_connection_class = 'SimpleLdapLoginVendor\\LdapRecord\\Connection';
 $sll_connection = new $sll_connection_class( array( 'hosts' => array( 'localhost' ), 'base_dn' => 'dc=example,dc=test' ) );
 package_check( '(cn=\\41\\6c\\69\\63\\65)' === $sll_connection->query()->whereEquals( 'cn', 'Alice' )->getQuery(), 'The private query API works beside another LdapRecord version.' );
+$sll_carbon_class = 'SimpleLdapLoginVendor\\Carbon\\Carbon';
+$sll_date = $sll_carbon_class::parse( '2024-02-28 12:00:00', 'UTC' );
+$sll_next_day = $sll_date->copy()->addDay();
+package_check( '2024-02-29 12:00:00' === $sll_next_day->format( 'Y-m-d H:i:s' ), 'Carbon date arithmetic works with reduced language files.' );
+package_check( '1 day' === $sll_next_day->diffForHumans( $sll_date, true ), 'Carbon can load its default translator and English messages.' );
+$sll_timestamp_class = 'SimpleLdapLoginVendor\\LdapRecord\\Models\\Attributes\\Timestamp';
+$sll_timezone = date_default_timezone_get();
+date_default_timezone_set( 'UTC' );
+foreach ( array( 'ldap' => '20240228120000Z', 'windows' => '20240228120000.0Z', 'windows-int' => 133535952000000000 ) as $sll_type => $sll_value ) {
+	$sll_timestamp = new $sll_timestamp_class( $sll_type );
+	package_check( $sll_value === $sll_timestamp->fromDateTime( $sll_date ), 'LDAP timestamps retain their expected values: ' . $sll_type );
+	package_check( $sll_value === $sll_timestamp->fromDateTime( $sll_timestamp->toDateTime( $sll_value ) ), 'LDAP timestamp conversion works with reduced Carbon files: ' . $sll_type );
+}
+date_default_timezone_set( $sll_timezone );
 $sll_collection_class = 'SimpleLdapLoginVendor\\Illuminate\\Support\\Collection';
 $sll_collection = new $sll_collection_class( array( array( 'name' => 'Alice' ) ) );
 package_check( array( 'Alice' ) === $sll_collection->pluck( 'name' )->all(), 'Private collection helpers do not call another plugin\'s globals.' );

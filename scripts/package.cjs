@@ -34,6 +34,33 @@ function install( cwd ) {
 }
 
 function isolateDependencies( stage ) {
+	// Remove vendor development files before scoping and rebuilding the autoloader.
+	for ( const file of fs.globSync(
+		[
+			'vendor/**/{.github,.gitattributes,.editorconfig,README*,readme*,CHANGELOG*,SECURITY.md,phpunit.xml,phpmd.yml,extension.neon,docker-compose.yml}',
+			'vendor/bin',
+			'vendor/directorytree/ldaprecord/src/Testing',
+			'vendor/nesbot/carbon/{bin,src/Carbon/Cli,src/Carbon/PHPStan}',
+			'vendor/symfony/{clock,translation,translation-contracts}/Test',
+			'vendor/symfony/translation/Resources/bin',
+		],
+		{ cwd: stage }
+	) ) {
+		fs.rmSync( path.join( stage, file ), { recursive: true, force: true } );
+	}
+	const carbonLanguages = path.join(
+		stage,
+		'vendor/nesbot/carbon/src/Carbon/Lang'
+	);
+	// ponytail: Carbon handles internal dates only; restore locales if we use translated Carbon output.
+	for ( const file of fs.readdirSync( carbonLanguages ) ) {
+		if ( file !== 'en.php' ) {
+			fs.rmSync( path.join( carbonLanguages, file ), {
+				recursive: true,
+				force: true,
+			} );
+		}
+	}
 	install( scoperRoot );
 	const scoped = fs.mkdtempSync( path.join( os.tmpdir(), 'sll-scoped-' ) );
 	try {

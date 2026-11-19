@@ -54,6 +54,8 @@ Every ZIP contains the `simple-ldap-login` folder and `Simple-LDAP-Login.php` en
 
 Each build copies release files into a temporary folder, installs production dependencies from the Composer lock files, uses PHP-Scoper to put bundled dependencies under `SimpleLdapLoginVendor`, and calls `wp-scripts plugin-zip`. It then removes the temporary folder. The source files and development dependencies stay unchanged. The PHP-Scoper build tool has its own manifest and lock in `tools/scoper/` and is excluded from the ZIP. Site owners install the ZIP without Composer or Node.
 
+Builds remove vendor development files and keep only Carbon's default English language file. LdapRecord uses Carbon for internal dates, not translated output. The plugin's WordPress translations remain complete. Restore the required Carbon language files before adding translated Carbon output.
+
 The Pro build includes feature classes from `pro/`. Paid features need an active PaidCommunities license for the correct product. The SDK saves license status during WordPress plugin-update checks. Login reads only that local state. Confirmed expiry stops paid features. A missing or unknown product grants no paid features. Existing suspensions and directory identity checks remain enforced. LDAP password login, recovery accounts, settings, and existing user data remain available. See [licensing](docs/licensing.md).
 
 Paid builds use `Update URI: https://paidcommunities.com` and initialize the SDK updater. A published release download and purchase acceptance tests remain required before sales.
