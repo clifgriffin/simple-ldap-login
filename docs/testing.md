@@ -10,7 +10,7 @@ Published parent downloads and WordPress updates pass for Pro and Enterprise. Th
 
 The Pro test checkout receipt showed a license key and download link. The browser download wait timed out; the user chose to skip that check on 2026-11-19. It is not recorded as passed. Both separate SDK downloads passed.
 
-The readmes were finalized on 19 November. Both now link to the privacy policy and terms. Both ZIPs were rebuilt. An archive comparison confirmed the same file list and identical runtime files; only `readme.txt` changed. WordPress.org banners, icons, and screenshots passed filename, dimension, file-size, and local SVN copy checks.
+The readmes were finalized on 19 November. Both now link to the privacy policy and terms. Both ZIPs were rebuilt. An archive comparison confirmed the same file list and identical runtime files; only `readme.txt` changed. WordPress.org banners, icons, and screenshots passed filename, dimension, file-size, and local SVN copy checks. The final paid ZIP was saved to the parent release and downloaded again in Chrome. Its SHA-256 matches the rebuilt local paid ZIP; see the launch record.
 
 ## Parent product update: 2026-11-17
 

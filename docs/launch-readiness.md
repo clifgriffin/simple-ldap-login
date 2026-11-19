@@ -16,12 +16,13 @@ Updated: 2026-11-19. Catalog publication and checkout were verified on 2026-11-1
 - The user completed the Pro preview checkout with Stripe test card 4242. The receipt showed order `ord_9Tb7iwrkZowdvrVM`, USD 99, an issued license key, and a download link. The receipt stated that a confirmation email was sent; inbox delivery was not checked. No real payment was made.
 - WordPress Plugin Check completed on both ZIPs. The Free upgrade notice was shortened and checked again. See [Plugin Check](plugin-check.md).
 
+- On 2026-11-19, the final paid ZIP replaced the parent release file. PaidCommunities names the download `simple-ldap-login-2.0.0.zip`. The release remains Released. Its admin download matches `dist/simple-ldap-login-pro.zip`: 2,539,903 bytes, SHA-256 `d6a76611faee4d616197a23fb24b9c8faabf7f4e97db942a3f94de500ac699a6`. Both policy links are present and the preview statement is absent. Only `readme.txt` changed from the ZIP used for the integration and update tests.
+
 ## Open checks and user decision
 
 - The browser receipt-download wait timed out. On 2026-11-19, the user chose to assume that download works and stop that test. It is unverified, not a passed test. The separate SDK downloads and WordPress updates passed for both plans.
 - Enterprise checkout and the payment lifecycle tests for cancellation, renewal, refunds, and plan changes remain untested against the service. Source tests cover license status changes with controlled responses.
 - Tax calculation is off. The business's tax and checkout terms still need review. The public [privacy policy](https://simpleldaplogin.com/privacy/) and [terms](https://simpleldaplogin.com/terms/) were verified and linked in both readmes on 2026-11-19.
-- The final paid readme removes the preview statement and links the privacy policy and terms. Its rebuilt ZIP is 2,539,903 bytes, SHA-256 `d6a76611faee4d616197a23fb24b9c8faabf7f4e97db942a3f94de500ac699a6`. Only `readme.txt` changed from the tested ZIP. Final upload and download verification are pending in Chrome.
 
 ## Optional hosted pricing page
 
