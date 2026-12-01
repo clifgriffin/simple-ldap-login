@@ -3,7 +3,7 @@ Contributors: clifgriffin,estevao90,MPES
 Tags: LDAP, authentication, login, active directory, adLDAP
 Requires at least: 6.0
 Tested up to: 6.2
-Stable tag: 2.0.2
+Stable tag: 2.1.0
 License: GPLv2 or later
 
 A simple way to authenticate to your WordPress site using LDAP.
@@ -13,6 +13,10 @@ This plugin allows to authenticate users against LDAP directories.
 It supports OpenLDAP and Active Directory servers. Authenticated users can be automatically created in WordPress.
 
 == Changelog ==
+**Version 2.1.0**
+* New public method `SimpleLDAPLogin::find_user_by_email( string $email )` (Active Directory only). It returns `[ 'login', 'email', 'first_name', 'last_name' ]` or a `WP_Error` with one of the codes `not_found`, `disabled` (bit 2 of `userAccountControl`), `multiple` or `connection`. The search binds with the search user configured in the SSO settings (`sso_search_user`), even when SSO is disabled.
+* New method `adLDAP::user_find_by_email()` used by the method above.
+
 **Version 2.0.2**
 * Re-release of 2.0.1: the `v2.0.1` git tag had been cut against the wrong commit (one whose plugin header still read `Version: 2.0.0`), which broke the GitHub Actions release workflow. No functional changes beyond 2.0.1 — this bump only fixes the tag/version mismatch so the release pipeline succeeds.
 

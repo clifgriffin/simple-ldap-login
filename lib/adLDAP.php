@@ -1104,6 +1104,39 @@ class adLDAP {
 	}
 
 	/**
+	 * Find user accounts by e-mail address (the "mail" attribute)
+	 *
+	 * At most $size_limit entries are requested, which is enough for
+	 * the caller to tell "one match" from "more than one match".
+	 *
+	 * @param string $email      The e-mail address to search for
+	 * @param array  $fields     Attributes to return
+	 * @param int    $size_limit Maximum number of entries to return
+	 * @throws adLDAPException - if not bound or if the search fails
+	 * @return array Entries as returned by ldap_get_entries()
+	 */
+	public function user_find_by_email( $email, $fields = array(), $size_limit = 2 ) {
+		if ( ! $this->_bind ) {
+			throw new adLDAPException( 'Not bound to Active Directory.' );
+		}
+
+		$filter = '(&(objectCategory=person)(objectClass=user)(mail=' . ldap_escape( $email, '', LDAP_ESCAPE_FILTER ) . '))';
+
+		// A "size limit exceeded" warning is expected when there are more matches than $size_limit.
+		$sr = @ldap_search( $this->_conn, $this->_base_dn, $filter, $fields, 0, $size_limit );
+		if ( $sr === false ) {
+			throw new adLDAPException( 'Search in Active Directory failed. AD said: ' . $this->get_last_error() );
+		}
+
+		$entries = ldap_get_entries( $this->_conn, $sr );
+		if ( $entries === false ) {
+			throw new adLDAPException( 'Unable to read search results from Active Directory. AD said: ' . $this->get_last_error() );
+		}
+
+		return $entries;
+	}
+
+	/**
 	 * Determine if a user is in a specific group
 	 *
 	 * @param string $username The username to query

@@ -3,7 +3,7 @@
  * Plugin Name: Simple LDAP Login (by MPES)
  * Plugin URI: https://github.com/MP-ES/simple-ldap-login
  * Description:  Authenticate WordPress against LDAP.
- * Version: 2.0.2
+ * Version: 2.1.0
  * Author: MPES
  * Original Author: Clif Griffin
  * Text Domain: simple-ldap-login
@@ -26,7 +26,7 @@ class SimpleLDAPLogin {
 	private $adldap;
 	private $ldap;
 	private $network_version = null;
-	private $version         = '202';
+	private $version         = '210';
 	private $bind_user_success;
 	private $domain_controler_unavailable;
 	private $dn;
@@ -585,6 +585,120 @@ class SimpleLDAPLogin {
 		}
 
 		return new WP_Error( $code, $message );
+	}
+
+	/**
+	 * Finds an Active Directory account by e-mail address.
+	 *
+	 * Only supported when the directory type is "ad". The search binds with the
+	 * search user configured in the SSO settings (sso_search_user), even when
+	 * SSO itself is disabled.
+	 *
+	 * Error codes:
+	 * - not_found:  no account with this e-mail;
+	 * - disabled:   the account is disabled (bit 2 of userAccountControl);
+	 * - multiple:   more than one account with this e-mail;
+	 * - connection: directory unavailable, bind/search failure, unsupported
+	 *               directory type or search user not configured.
+	 *
+	 * @param string $email E-mail address.
+	 *
+	 * @return array|WP_Error {
+	 *     Account data on success.
+	 *
+	 *     @type string $login      sAMAccountName.
+	 *     @type string $email      E-mail address stored in the directory.
+	 *     @type string $first_name First name (user_first_name_attribute setting).
+	 *     @type string $last_name  Last name (user_last_name_attribute setting).
+	 * }
+	 */
+	public function find_user_by_email( string $email ) {
+		$email = trim( $email );
+
+		if ( ! is_email( $email ) ) {
+			return new WP_Error( 'not_found', __( 'Invalid e-mail address.', 'simple-ldap-login' ) );
+		}
+
+		if ( trim( $this->get_setting( 'directory' ) ) !== 'ad' ) {
+			return new WP_Error( 'connection', __( 'Searching by e-mail is only supported for Active Directory.', 'simple-ldap-login' ) );
+		}
+
+		$search_user     = trim( (string) $this->get_setting( 'sso_search_user' ) );
+		$search_password = (string) $this->get_sso_search_user_pass();
+
+		if ( $search_user === '' || $search_password === '' ) {
+			return new WP_Error( 'connection', __( 'The search user is not configured.', 'simple-ldap-login' ) );
+		}
+
+		$first_name_attribute = strtolower( trim( (string) $this->get_setting( 'user_first_name_attribute' ) ) );
+		$last_name_attribute  = strtolower( trim( (string) $this->get_setting( 'user_last_name_attribute' ) ) );
+
+		// adLDAP emits PHP warnings when a domain controller is down (fsockopen,
+		// ldap_*). Failures are reported through exceptions, so silence the
+		// warnings to avoid output before the caller sends its headers.
+		set_error_handler( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler
+			static function () {
+				return true;
+			},
+			E_WARNING | E_NOTICE
+		);
+
+		try {
+			require_once plugin_dir_path( __FILE__ ) . '/lib/adLDAP.php';
+
+			$adldap = new adLDAP(
+				array(
+					'account_suffix'     => trim( $this->get_setting( 'account_suffix' ) ),
+					'use_tls'            => sldap_str_true( $this->get_setting( 'use_tls' ) ),
+					'base_dn'            => trim( $this->get_setting( 'base_dn' ) ),
+					'domain_controllers' => (array) $this->get_setting( 'domain_controllers' ),
+					'ad_username'        => $search_user,
+					'ad_password'        => $search_password,
+				)
+			);
+
+			$fields = array_values(
+				array_unique(
+					array_filter(
+						array( 'samaccountname', 'mail', 'useraccountcontrol', $first_name_attribute, $last_name_attribute )
+					)
+				)
+			);
+
+			$entries = $adldap->user_find_by_email( $email, $fields );
+		} catch ( Exception $e ) {
+			return new WP_Error( 'connection', $e->getMessage() );
+		} finally {
+			restore_error_handler();
+		}
+
+		$count = isset( $entries['count'] ) ? (int) $entries['count'] : 0;
+
+		if ( $count === 0 ) {
+			return new WP_Error( 'not_found', __( 'No account found with this e-mail.', 'simple-ldap-login' ) );
+		}
+
+		if ( $count > 1 ) {
+			return new WP_Error( 'multiple', __( 'More than one account found with this e-mail.', 'simple-ldap-login' ) );
+		}
+
+		$entry = $entries[0];
+
+		$user_account_control = isset( $entry['useraccountcontrol'][0] ) ? (int) $entry['useraccountcontrol'][0] : 0;
+		if ( ( $user_account_control & 2 ) === 2 ) {
+			return new WP_Error( 'disabled', __( 'The account is disabled.', 'simple-ldap-login' ) );
+		}
+
+		$attribute = function ( $name ) use ( $entry ) {
+			return ( $name !== '' && isset( $entry[ $name ][0] ) ) ? (string) $entry[ $name ][0] : '';
+		};
+
+		return array(
+			'login'      => $attribute( 'samaccountname' ),
+			'email'      => $attribute( 'mail' ),
+			'first_name' => $attribute( $first_name_attribute ),
+			'last_name'  => $attribute( $last_name_attribute ),
+		);
 	}
 
 	private function user_has_groups( $username, $directory ) {
